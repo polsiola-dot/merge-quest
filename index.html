@@ -1550,7 +1550,7 @@
   function levelRoll() {
     const L = levelDef();
     if (L.queue && lv.qi < L.queue.length) return L.queue[lv.qi++];
-    return drawFromBag(1, L.spawn || 3);
+    return drawFromBag({ lo: 1, hi: L.spawn || 3, keep: [] });   // 2 up to the level's spawn cap
   }
 
   function startLevel(n) {
