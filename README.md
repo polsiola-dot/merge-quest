@@ -73,6 +73,7 @@ All need Playwright and run headless Chromium. `tools/bot.js` is the shared gree
 | `docs/art-prompts.md` | Image prompts for the final artwork |
 | `docs/sound-prompts.md` | ElevenLabs prompts for the sound effects |
 | `docs/background-prompts.md` | Gemini prompts for the background art (home layers, world scenes, board textures) |
+| `docs/character-pose-prompts.md` | Gemini prompts for the four characters and all their pose variants |
 | `fonts/` | Bundled Fredoka and Lilita One fonts |
 | `music/` | Background music (`home.mp3` loops on the home screen) |
 
