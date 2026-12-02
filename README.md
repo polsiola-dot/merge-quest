@@ -76,6 +76,7 @@ All need Playwright and run headless Chromium. `tools/bot.js` is the shared gree
 | `docs/character-pose-prompts.md` | Gemini prompts for the four characters and all their pose variants |
 | `fonts/` | Bundled Fredoka and Lilita One fonts |
 | `music/` | Background music (`home.mp3` loops on the home screen) |
+| `art/chars/` | Home-screen character poses, aligned frames with the painted shadow removed (made by `tools/cut-poses.py`) |
 | `art/bg/` | Background art: home-screen layers, world scenes, level-map headers, board-skin textures (made by `tools/cut-art.py` from the generated pack) |
 
 ## Credits
@@ -84,4 +85,4 @@ Fonts: [Fredoka](https://fonts.google.com/specimen/Fredoka) and [Lilita One](htt
 
 Music: "Sunny Kingdom Walk" (home screen), made for Merge Quest with AI music tools. Check the generator's commercial-use terms before the store release.
 
-Background art: generated with Google Gemini from the prompts in `docs/background-prompts.md`, cut out and compressed with `tools/cut-art.py`. Check Gemini's commercial-use terms before the store release.
+Background and character art: generated with Google Gemini from the prompts in `docs/background-prompts.md`, cut out and compressed with `tools/cut-art.py`. Check Gemini's commercial-use terms before the store release.

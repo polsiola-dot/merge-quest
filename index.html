@@ -396,27 +396,25 @@
   .glow { position: absolute; left: 50%; top: 42%; width: 50%; aspect-ratio: 1; transform: translate(-50%, -50%);
     background: radial-gradient(circle, rgba(255, 245, 190, .95), rgba(255, 220, 90, 0) 65%); }
   @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-  .buddy { position: absolute; height: auto; filter: drop-shadow(0 8px 6px rgba(20, 60, 10, .35)); }
-  .buddy { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .buddy svg { overflow: visible; }
-  .buddy .bob, .buddy .act, .buddy .m-yawn, .buddy .aura, .buddy .spark, .buddy .zz { transform-box: fill-box; transform-origin: 50% 100%; }
-  .buddy .m-yawn, .buddy .aura, .buddy .spark, .buddy .zz { transform-origin: center; }
-  .buddy .arm-l { transform-box: fill-box; transform-origin: 100% 100%; animation: armSway 1.8s ease-in-out infinite; }
-  .buddy .arm-r { transform-box: fill-box; transform-origin: 0 100%; animation: armSwayR 1.8s ease-in-out infinite; }
+  .buddy { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .buddy .bob, .buddy .act { transform-origin: 50% 100%; }
+  .buddy img.pose { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none;
+    filter: drop-shadow(0 3px 3px rgba(20, 40, 10, .25)); }
+  .buddy .zz { position: absolute; right: -14%; top: -14%; width: 26%; opacity: 0; pointer-events: none; }
+  .buddy .gshadow { position: absolute; left: 14%; right: 14%; bottom: -4%; height: 12%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(20, 50, 10, .45), rgba(20, 50, 10, 0)); }
   .k-curious .bob { animation: bobQuick 1.5s ease-in-out infinite; }
   .k-sleepy .bob { animation: bobLazy 3.8s ease-in-out infinite; }
   .k-cheer .bob { animation: bobDance 1.8s ease-in-out infinite; }
   .k-determined .bob { animation: bobSteady 3s ease-in-out infinite; }
-  @keyframes bobQuick { 50% { transform: translateY(-5px); } }
-  @keyframes bobLazy { 50% { transform: translateY(-3px) scale(1.01, .99); } }
-  @keyframes bobDance { 25% { transform: translateY(-8px) rotate(-3deg); } 50% { transform: none; } 75% { transform: translateY(-8px) rotate(3deg); } }
-  @keyframes bobSteady { 50% { transform: translateY(-3px); } }
-  @keyframes armSway { 50% { transform: rotate(-9deg); } }
-  @keyframes armSwayR { 50% { transform: rotate(9deg); } }
-  .b2 { left: 4%; bottom: 26%; width: 24%; transform: rotate(-8deg); }
-  .b4 { left: 22%; bottom: 4%; width: 22%; transform: rotate(-4deg); }
-  .bP { left: 39%; bottom: 24%; width: 28%; }
-  .b8 { right: 4%; bottom: 10%; width: 24%; transform: rotate(7deg); }
+  @keyframes bobQuick { 50% { transform: translateY(-5%); } }
+  @keyframes bobLazy { 50% { transform: translateY(-3%) scale(1.01, .99); } }
+  @keyframes bobDance { 25% { transform: translateY(-7%) rotate(-3deg); } 50% { transform: none; } 75% { transform: translateY(-7%) rotate(3deg); } }
+  @keyframes bobSteady { 50% { transform: translateY(-3%); } }
+  .b2 { left: 3%; bottom: 31%; width: 25%; }
+  .b4 { left: 22%; bottom: 6%; width: 23%; }
+  .bP { left: 34%; bottom: 27%; width: 35%; }
+  .b8 { right: 3%; bottom: 13%; width: 26%; }
   .cast .buddy { max-height: 70%; }
   .cta {
     flex: none; position: relative; display: flex; align-items: center; justify-content: center; gap: 18px;
@@ -515,7 +513,7 @@
     .dcard .badge { display: none; }
   }
   /* html.calm: the phone asks for less motion (or Settings > Motion is off) */
-  html.calm .burst, html.calm .buddy .bob, html.calm .buddy .arm, html.calm .cta, html.calm .twinkle, html.calm .sc.cloud { animation: none; }
+  html.calm .burst, html.calm .buddy .bob, html.calm .cta, html.calm .twinkle, html.calm .sc.cloud { animation: none; }
   /* ---------- skins ---------- */
   .skins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .skin { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.06); border: 2px solid transparent; }
@@ -2090,67 +2088,29 @@
 
   // Cute tile characters for the home screen (inline SVG).
   // ---------- home-screen buddies ----------
-  // Each buddy has a personality that sets its idle bob, how it blinks and a
-  // signature move (played now and then, or when tapped). Eyes have lids clipped
-  // to the eye, so blinks, sleepy eyes and the determined squint are all lid moves.
-  const mixHex = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
-  function buddySvg(v, top, base, side, kind) {
-    const id = 'g' + v + Math.random().toString(36).slice(2, 6);
-    const arms = kind === 'cheer', ink = '#5a0f22';
-    const eyes = v ? [[21, 56], [79, 56]] : [[32, 44], [68, 44]], r = v ? 10 : 12;
-    const lidFill = mixHex(top, base, (eyes[0][1] + 4) / 100);
-    // lid: body-coloured shape whose bottom edge is the eyelid line (rest position)
-    const lid = (x, y, inner) => {
-      const T = y - 3 * r;
-      if (kind === 'sleepy') return `M${x - r - 2} ${T}H${x + r + 2}V${y - r * .2}H${x - r - 2}Z|M${x - r - 2} ${y - r * .2}H${x + r + 2}`;
-      if (kind === 'determined') {
-        const yi = y - r * .3, yo = y - r * .95, xi = x + inner * (r + 2), xo = x - inner * (r + 2);
-        return `M${xo} ${T}H${xi}V${yi}L${xo} ${yo}Z|M${xo} ${yo}L${xi} ${yi}`;
-      }
-      return `M${x - r - 2} ${T}H${x + r + 2}V${y - r - 1}H${x - r - 2}Z|M${x - r - 2} ${y - r - 1}H${x + r + 2}`;
-    };
-    const eyeSvg = eyes.map(([x, y], i) => {
-      const [shape, line] = lid(x, y, i ? -1 : 1).split('|');
-      return `<g class="eye"><clipPath id="${id}c${i}"><circle cx="${x}" cy="${y}" r="${r + 1}"/></clipPath>
-        <circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>
-        <g class="pup"><circle cx="${x + 2}" cy="${y + 2}" r="${v ? 6.5 : 8}" fill="#1d1340"/><circle cx="${x - 1}" cy="${y - 2}" r="2.6" fill="#fff"/></g>
-        <g clip-path="url(#${id}c${i})"><g class="lid"><path d="${shape}" fill="${lidFill}"/><path d="${line}" stroke="${side}" stroke-width="3" stroke-linecap="round" fill="none"/></g></g>
-      </g>`;
-    }).join('');
-    const my = v ? 72 : 64;   // mouth line
-    const mouth = {
-      curious: `<ellipse cx="50" cy="${my + 4}" rx="5.5" ry="7" fill="#7a1530" stroke="${ink}" stroke-width="2"/><ellipse cx="50" cy="${my + 8}" rx="3.5" ry="2.5" fill="#ff7a8a"/>`,
-      sleepy: `<path class="m-idle" d="M40 ${my} Q50 ${my + 9} 60 ${my}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        <g class="m-yawn" opacity="0"><ellipse cx="50" cy="${my + 5}" rx="9" ry="11" fill="#7a1530" stroke="${ink}" stroke-width="2"/><ellipse cx="50" cy="${my + 11}" rx="6" ry="4" fill="#ff7a8a"/></g>
-        <text class="zz" x="88" y="8" font-family="Lilita One, Fredoka, sans-serif" font-size="22" fill="#fff" stroke="${side}" stroke-width="5" paint-order="stroke" opacity="0">z</text>`,
-      cheer: `<path d="M34 ${my - 2} Q50 ${my + 24} 66 ${my - 2} Z" fill="#7a1530" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="M41 ${my + 8} Q50 ${my + 17} 59 ${my + 8}" fill="#ff7a8a"/>`,
-      determined: `<path d="M40 ${my + 4} Q53 ${my + 10} 61 ${my - 1}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,
-    }[kind];
-    const star = (x, y, s) => `<path class="spark" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z" fill="#fff6b0" opacity="0"/>`;
-    return `<svg viewBox="-20 -24 140 150" class="k-${kind}"><g class="bob"><g class="act">
-      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${base}"/></linearGradient></defs>
-      ${kind === 'determined' ? `<circle class="aura" cx="50" cy="56" r="66" fill="${top}" opacity="0"/>` : ''}
-      ${arms ? `<g class="arm arm-l"><path d="M6 46 Q-12 30 -6 8" stroke="${base}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="-6" cy="6" r="9" fill="${top}"/></g>
-        <g class="arm arm-r"><path d="M94 46 Q112 30 106 8" stroke="${base}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="106" cy="6" r="9" fill="${top}"/></g>` : ''}
-      <rect x="0" y="12" width="100" height="100" rx="22" fill="${side}"/>
-      <rect x="0" y="0" width="100" height="100" rx="22" fill="url(#${id})"/>
-      <rect x="10" y="7" width="80" height="26" rx="13" fill="#fff" opacity=".28"/>
-      ${v ? `<text x="50" y="47" text-anchor="middle" font-family="Lilita One, Fredoka, sans-serif" font-size="40"
-        fill="#fff" stroke="${side}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${v}</text>` : ''}
-      ${eyeSvg}
-      ${[[16, v ? 74 : 62], [84, v ? 74 : 62]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#ff6f9a" opacity="${kind === 'cheer' ? .8 : .55}"/>`).join('')}
-      ${mouth}
-      ${arms ? star(-14, -14, 7) + star(112, -12, 6) + star(50, -18, 8) : ''}
-    </g></g></svg>`;
-  }
-
-  // Personalities: blink gap (ms), lid travel for a full blink (in eye radii), moves.
-  const BUDDY_KINDS = {
-    curious:    { gap: [2000, 4000], shut: 2.1 },
-    sleepy:     { gap: [4000, 7000], shut: 1.3 },
-    cheer:      { gap: [3000, 5000], shut: 2.1 },
-    determined: { gap: [5000, 8000], shut: 1.6 },
+  // Painted characters (art/chars, made by tools/cut-poses.py). Each has a
+  // personality: its own idle bob, blink rhythm and signature move (played now
+  // and then, or when tapped). Moves swap pose frames and move the .act layer;
+  // the ground shadow stays put and shrinks as the character lifts.
+  const CHARS = {
+    curious:    { ch: 'two',    gap: [2000, 4000],
+                  poses: ['base', 'blink', 'look-left', 'look-right', 'look-up', 'head-tilt', 'hop', 'squish'] },
+    sleepy:     { ch: 'four',   gap: [4000, 7000],
+                  poses: ['base', 'slow-blink', 'yawn', 'dozing', 'startled-awake', 'squish'] },
+    cheer:      { ch: 'purple', gap: [3000, 5000],
+                  poses: ['base', 'blink', 'wink', 'arms-down', 'jump', 'landing', 'sparkles', 'squish'] },
+    determined: { ch: 'eight',  gap: [5000, 8000],
+                  poses: ['base', 'blink', 'squint', 'charge', 'power-up', 'glow', 'squish'] },
   };
+  const poseUrl = (ch, pose) => `art/chars/${ch}-${pose}.webp`;
+  const posePreload = [];
+  function buddyHtml(kind, cls) {
+    const ch = CHARS[kind].ch;
+    return `<div class="buddy ${cls} k-${kind}"><div class="gshadow"></div><div class="bob"><div class="act">
+      <img class="pose" src="${poseUrl(ch, 'base')}" alt="" draggable="false">
+      ${kind === 'sleepy' ? `<img class="zz" src="art/chars/four-floating-z.webp" alt="" draggable="false">` : ''}
+    </div></div></div>`;
+  }
   const rnd = (a, b) => a + Math.random() * (b - a);
   const buddyCtl = {
     gen: 0, timers: [], list: [], last: null,
@@ -2159,12 +2119,13 @@
     start() {
       this.stop();
       const calm = calmMotion();
+      if (!posePreload.length)                       // decode every frame up front so swaps never flash
+        for (const k in CHARS) for (const p of CHARS[k].poses) { const im = new Image(); im.src = poseUrl(CHARS[k].ch, p); posePreload.push(im); }
       this.list = [...document.querySelectorAll('#home .buddy')].map(el => {
-        const svg = el.querySelector('svg'), kind = svg.getAttribute('class').slice(2);
-        const q = c => [...svg.querySelectorAll(c)];
-        const b = { el, kind, cfg: BUDDY_KINDS[kind], act: svg.querySelector('.act'), lids: q('.lid'), pups: q('.pup'),
-          r: kind === 'cheer' ? 12 : 10, busy: false, calm };
-        svg.querySelector('.bob').style.animationDelay = -rnd(0, 4) + 's';   // idle bobs out of step
+        const kind = [...el.classList].find(c => c.startsWith('k-')).slice(2);
+        const b = { el, kind, cfg: CHARS[kind], img: el.querySelector('.pose'), act: el.querySelector('.act'),
+          shadow: el.querySelector('.gshadow'), zz: el.querySelector('.zz'), busy: false, calm, poseT: 0 };
+        el.querySelector('.bob').style.animationDelay = -rnd(0, 4) + 's';   // idle bobs out of step
         el.onclick = () => this.tap(b);
         return b;
       });
@@ -2174,28 +2135,38 @@
       const cur = this.list.find(b => b.kind === 'curious');
       if (cur) this.later(1000, () => this.lookLoop(cur));
     },
-    // ----- eyes -----
-    blink(b, { eyes = b.lids, ms = 180, hold = 0, depth = 1 } = {}) {
-      const d = b.r * b.cfg.shut * depth, t = ms + hold;
-      eyes.forEach(l => l.animate([{ transform: 'none' }, { transform: `translateY(${d}px)`, offset: ms / 2 / t },
-        { transform: `translateY(${d}px)`, offset: (ms / 2 + hold) / t }, { transform: 'none' }], { duration: t, easing: 'ease-in-out' }));
-      return t;
+    // ----- poses -----
+    pose(b, name) { b.img.src = poseUrl(b.cfg.ch, name); },
+    // show a pose for ms, then go back to base (unless something newer took over)
+    hold(b, name, ms) {
+      const t = ++b.poseT; this.pose(b, name);
+      this.later(ms, () => { if (b.poseT === t) this.pose(b, 'base'); });
     },
+    // a sequence of [startMs, pose] steps, back to base at endMs
+    seq(b, steps, endMs) {
+      const t = ++b.poseT;
+      for (const [at, name] of steps) this.later(at, () => { if (b.poseT === t) this.pose(b, name); });
+      this.later(endMs, () => { if (b.poseT === t) this.pose(b, 'base'); });
+    },
+    move(b, frames, ms, easing = 'ease-in-out') { b.act.animate(frames, { duration: ms, easing }); },
+    lift(b, frames, ms) {                           // ground shadow: smaller and fainter while airborne
+      b.shadow.animate(frames.map(f => ({ transform: `scaleX(${f})`, opacity: 0.4 + 0.6 * f })), { duration: ms, easing: 'ease-in-out' });
+    },
+    // ----- idle -----
     blinkLoop(b) {
       if (!b.busy) {
-        if (b.kind === 'curious') { const t = this.blink(b, { ms: 140 }); if (Math.random() < .3) this.later(t + 90, () => this.blink(b, { ms: 140 })); }
-        else if (b.kind === 'sleepy') this.blink(b, { ms: 560, hold: 220 });
-        else if (b.kind === 'cheer') Math.random() < .2 ? this.blink(b, { eyes: [b.lids[Math.random() < .5 ? 0 : 1]], ms: 380, hold: 160 }) : this.blink(b);
-        else this.blink(b, { ms: 110 });
+        if (b.kind === 'curious') { this.hold(b, 'blink', 140); if (Math.random() < .3) this.later(230, () => this.hold(b, 'blink', 140)); }
+        else if (b.kind === 'sleepy') this.hold(b, 'slow-blink', 700);
+        else if (b.kind === 'cheer') {
+          const r = Math.random();
+          if (r < .15 && !b.calm) this.hold(b, 'arms-down', 1600);
+          else this.hold(b, r < .35 ? 'wink' : 'blink', r < .35 ? 450 : 180);
+        } else this.hold(b, 'blink', 110);
       }
       this.later(rnd(...b.cfg.gap), () => this.blinkLoop(b));
     },
-    look(b, x, y, ms = 1400) {
-      b.pups.forEach(p => p.animate([{ transform: 'none' }, { transform: `translate(${x}px,${y}px)`, offset: .15 },
-        { transform: `translate(${x}px,${y}px)`, offset: .85 }, { transform: 'none' }], { duration: ms, easing: 'ease-in-out' }));
-    },
-    lookLoop(b) {   // the curious one keeps glancing around
-      if (!b.busy) this.look(b, rnd(-3.5, 3.5), rnd(-3.5, 1.5), rnd(700, 1600));
+    lookLoop(b) {                                    // the curious one keeps glancing around
+      if (!b.busy) this.hold(b, ['look-left', 'look-right', 'look-up'][Math.floor(Math.random() * 3)], rnd(700, 1600));
       this.later(rnd(1400, 3200), () => this.lookLoop(b));
     },
     // ----- signature moves -----
@@ -2206,76 +2177,64 @@
       this.later(rnd(6000, 15000), () => this.moveLoop());
     },
     tap(b) {
-      if (b.calm) { this.blink(b); return; }
-      if (b.busy) { b.act.animate([{ transform: 'none' }, { transform: 'scale(1.08,.9)' }, { transform: 'none' }], { duration: 260 }); return; }
+      if (b.calm) { this.hold(b, CHARS[b.kind].poses[1], 200); return; }
+      if (b.busy) {                                  // already mid-move: a quick jelly squish
+        this.hold(b, 'squish', 260);
+        this.move(b, [{ transform: 'none' }, { transform: 'scale(1.08,.9)' }, { transform: 'none' }], 260);
+        return;
+      }
       this.play(b);
     },
     play(b) {
       b.busy = true; this.last = b;
       const ms = this[b.kind](b);
       this.later(ms, () => { b.busy = false; });
-      // a neighbour sometimes glances over
-      const others = this.list.filter(o => o !== b && !o.busy);
-      if (others.length && Math.random() < .6) {
-        const o = others[Math.floor(Math.random() * others.length)];
-        const dir = b.el.getBoundingClientRect().left > o.el.getBoundingClientRect().left ? 3.5 : -3.5;
-        this.later(250, () => this.look(o, dir, -1, 1600));
+      // the curious 2 glances over at whoever is showing off
+      const two = this.list.find(o => o.kind === 'curious');
+      if (two && two !== b && !two.busy && Math.random() < .7) {
+        const right = b.el.getBoundingClientRect().left > two.el.getBoundingClientRect().left;
+        this.later(250, () => this.hold(two, right ? 'look-right' : 'look-left', 1500));
       }
     },
-    curious(b) {   // hop with a head tilt: "what's that?"
-      this.look(b, 0, -3.5, 1300);
-      b.act.animate([{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-6deg)', offset: .3 },
-        { transform: 'translateY(0) rotate(-10deg)', offset: .55 }, { transform: 'rotate(-10deg)', offset: .85 }, { transform: 'none' }],
-        { duration: 1300, easing: 'ease-out' });
+    curious(b) {   // hop, then a long head tilt: "what's that?"
+      this.seq(b, [[0, 'hop'], [470, 'head-tilt']], 1300);
+      this.move(b, [{ transform: 'none' }, { transform: 'translateY(-18%)', offset: .35 }, { transform: 'none', offset: .65 }, { transform: 'none' }], 720, 'ease-out');
+      this.lift(b, [1, .6, 1, 1], 720);
       return 1400;
     },
     sleepy(b) {
-      const svg = b.el.querySelector('svg'), idle = svg.querySelector('.m-idle'), yawn = svg.querySelector('.m-yawn'), zz = svg.querySelector('.zz');
-      if (Math.random() < .5) {   // big yawn
-        this.blink(b, { ms: 700, hold: 1100, depth: .85 });
-        b.act.animate([{ transform: 'none' }, { transform: 'scale(.96,1.08)', offset: .35 }, { transform: 'scale(.96,1.08)', offset: .65 },
-          { transform: 'scale(1.06,.92)', offset: .82 }, { transform: 'none' }], { duration: 1900, easing: 'ease-in-out' });
-        idle.animate([{ opacity: 1 }, { opacity: 0, offset: .15 }, { opacity: 0, offset: .8 }, { opacity: 1 }], 1900);
-        yawn.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)', offset: .3 },
-          { opacity: 1, transform: 'scale(1)', offset: .7 }, { opacity: 0, transform: 'scale(.3)' }], { duration: 1900 });
+      if (Math.random() < .5) {   // big yawn with a stretch
+        this.seq(b, [[0, 'yawn']], 1800);
+        this.move(b, [{ transform: 'none' }, { transform: 'scale(.97,1.06)', offset: .35 }, { transform: 'scale(.97,1.06)', offset: .7 },
+          { transform: 'scale(1.04,.95)', offset: .85 }, { transform: 'none' }], 1900);
         return 2000;
       }
       // doze off, float a few z's, then startle awake
-      this.blink(b, { ms: 1000, hold: 3000 });
-      b.act.animate([{ transform: 'none' }, { transform: 'rotate(4deg) translateY(2px)', offset: .15 }, { transform: 'rotate(4deg) translateY(2px)', offset: .85 },
-        { transform: 'none' }], { duration: 4000, easing: 'ease-in-out' });
-      [600, 1500, 2400].forEach(t => this.later(t, () => zz.animate([{ opacity: 0, transform: 'translate(0,0) scale(.6)' },
-        { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(10px,-22px) scale(1.2)' }], { duration: 1300, easing: 'ease-out' })));
-      this.later(3900, () => {
-        b.act.animate([{ transform: 'none' }, { transform: 'translateY(-12px) scale(.95,1.06)', offset: .35 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
-        b.lids.forEach(l => l.animate([{ transform: 'none' }, { transform: `translateY(${-b.r * .5}px)`, offset: .2 }, { transform: `translateY(${-b.r * .5}px)`, offset: .7 }, { transform: 'none' }], 900));
-      });
+      this.seq(b, [[0, 'slow-blink'], [500, 'dozing'], [3900, 'startled-awake']], 4700);
+      this.move(b, [{ transform: 'none' }, { transform: 'rotate(4deg)', offset: .12 }, { transform: 'rotate(4deg)', offset: .82 },
+        { transform: 'translateY(-14%)', offset: .87 }, { transform: 'none', offset: .95 }, { transform: 'none' }], 4700);
+      this.later(3900, () => this.lift(b, [1, .65, 1], 500));
+      [700, 1700, 2700].forEach(t => this.later(t, () => b.zz.animate([
+        { opacity: 0, transform: 'translate(0,0) scale(.5)' }, { opacity: 1, offset: .3 },
+        { opacity: 0, transform: 'translate(40%,-120%) scale(1.1)' }], { duration: 1300, easing: 'ease-out' })));
       return 5000;
     },
-    cheer(b) {   // jump with arms pumping and a few sparkles
-      const svg = b.el.querySelector('svg');
-      b.act.animate([{ transform: 'none' }, { transform: 'translateY(-20px)', offset: .3 }, { transform: 'none', offset: .55 },
-        { transform: 'translateY(-9px)', offset: .75 }, { transform: 'none' }], { duration: 1100, easing: 'ease-in-out' });
-      svg.querySelectorAll('.arm').forEach((a, i) => {
-        const s = i ? 1 : -1;
-        a.animate([{ transform: 'none' }, { transform: `rotate(${18 * s}deg)` }, { transform: `rotate(${-10 * s}deg)` },
-          { transform: `rotate(${18 * s}deg)` }, { transform: 'none' }], { duration: 1100, easing: 'ease-in-out' });
-      });
-      svg.querySelectorAll('.spark').forEach((sp, i) => sp.animate([{ opacity: 0, transform: 'scale(.2)' },
-        { opacity: 1, transform: 'scale(1.1) rotate(30deg)', offset: .5 }, { opacity: 0, transform: 'scale(.4) rotate(60deg)' }],
-        { duration: 800, delay: 250 + i * 160 }));
-      if (Math.random() < .4) this.later(1200, () => this.blink(b, { eyes: [b.lids[1]], ms: 380, hold: 200 }));   // and a wink
-      return 1700;
+    cheer(b) {     // two jumps with arms pumping, then sparkles (and sometimes a wink)
+      const wink = Math.random() < .4;
+      this.seq(b, [[0, 'jump'], [360, 'landing'], [520, 'jump'], [820, 'landing'], [960, 'sparkles'], ...(wink ? [[1600, 'wink']] : [])], wink ? 2000 : 1650);
+      this.move(b, [{ transform: 'none' }, { transform: 'translateY(-22%)', offset: .17 }, { transform: 'scale(1.06,.93)', offset: .32 },
+        { transform: 'translateY(-11%)', offset: .45 }, { transform: 'scale(1.05,.94)', offset: .56 }, { transform: 'none', offset: .68 }, { transform: 'none' }], 1450);
+      this.lift(b, [1, .55, 1, .75, 1, 1], 1450);
+      return wink ? 2100 : 1750;
     },
-    determined(b) {   // narrow the eyes, then a power-up squash and stretch
-      const aura = b.el.querySelector('.aura');
-      this.blink(b, { ms: 500, hold: 900, depth: .32 });
-      b.act.animate([{ transform: 'none' }, { transform: 'translateX(-1.5px)', offset: .1 }, { transform: 'translateX(1.5px)', offset: .2 },
-        { transform: 'translateX(-1.5px)', offset: .3 }, { transform: 'scale(1.08,.9)', offset: .5 }, { transform: 'scale(.94,1.1) translateY(-6px)', offset: .68 },
-        { transform: 'scale(1.02,.98)', offset: .85 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
-      aura.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 0, offset: .5 }, { opacity: .45, transform: 'scale(1)', offset: .7 },
-        { opacity: 0, transform: 'scale(1.15)' }], { duration: 1500 });
-      return 1600;
+    determined(b) {   // squint and shake, charge (squash), power up (stretch), glow
+      this.seq(b, [[0, 'squint'], [700, 'charge'], [1000, 'power-up'], [1350, 'glow']], 1900);
+      this.move(b, [{ transform: 'none' }, { transform: 'translateX(-1.5%)', offset: .08 }, { transform: 'translateX(1.5%)', offset: .16 },
+        { transform: 'translateX(-1.5%)', offset: .24 }, { transform: 'translateX(1.5%)', offset: .32 }, { transform: 'none', offset: .37 },
+        { transform: 'scale(1.08,.9)', offset: .5 }, { transform: 'scale(.95,1.08) translateY(-6%)', offset: .66 },
+        { transform: 'none', offset: .8 }, { transform: 'none' }], 1900);
+      this.later(950, () => this.lift(b, [1, .8, 1], 600));
+      return 2000;
     },
   };
 
@@ -2365,10 +2324,7 @@
       <div class="logo">${LOGO}</div>
       <div class="cast" aria-hidden="true">
         <div class="burst"></div><div class="glow"></div>
-        <div class="buddy b2">${buddySvg(2, '#6fc3ff', '#2f86e6', '#1c5fb8', 'curious')}</div>
-        <div class="buddy bP">${buddySvg(0, '#c48bff', '#8b45f0', '#5e22b8', 'cheer')}</div>
-        <div class="buddy b4">${buddySvg(4, '#8af06a', '#3fbf2c', '#25861b', 'sleepy')}</div>
-        <div class="buddy b8">${buddySvg(8, '#ffb35c', '#ff8a1a', '#c45a00', 'determined')}</div>
+        ${buddyHtml('curious', 'b2')}${buddyHtml('cheer', 'bP')}${buddyHtml('sleepy', 'b4')}${buddyHtml('determined', 'b8')}
       </div>
       <button class="cta" id="hPlay"><span class="tri"></span><span class="txt"><b>${ctaTop}</b><small>${ctaSub}</small></span></button>
       <div class="modes">
