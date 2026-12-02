@@ -141,8 +141,12 @@
   .x-btn { right: -10px; }
   .back-btn { left: -10px; background: linear-gradient(#8b7cf6, #5b45c4); box-shadow: 0 3px 0 #2e2391, 0 4px 10px rgba(0,0,0,.4); font-size: 28px; padding-bottom: 3px; }
   .x-btn.show, .back-btn.show { display: block; }
+  .x-btn, .back-btn { background: none; border: 0; box-shadow: none; width: 46px; height: 46px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+  .x-btn .i, .back-btn .i { width: 100%; height: 100%; vertical-align: top; }
   /* footer: square restart / help buttons */
-  #restartBtn, #helpBtn { flex: 0 0 46px; padding: 12px 0; font-size: 20px; }
+  #restartBtn, #helpBtn { flex: 0 0 46px; padding: 8px 0; font-size: 20px; }
+  #restartBtn .i, #helpBtn .i, #homeBtn .i { width: 28px; height: 28px; vertical-align: middle; }
+  #swapBtn .i { width: 22px; height: 22px; }
   #swapBtn { min-width: 0; padding: 12px 8px; }
   @media (max-width: 399px) { .next .lbl { display: none; } }
   @media (max-width: 350px) { #swapBtn .sw-t { display: none; } }
@@ -151,9 +155,8 @@
     border: 2px dashed rgba(255,255,255,.4); }
   button.locked .ic, button.locked .pr { opacity: .55; filter: grayscale(1); }
   button.locked .pr { color: rgba(255,255,255,.6); }
-  button.locked::after { content: '🔒'; position: absolute; top: -8px; right: -6px; font-size: 16px; filter: none;
-    background: #e5484d; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align: center;
-    box-shadow: 0 2px 0 #8f1f1a; }
+  button.locked::after { content: ''; position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; filter: none;
+    background: url(art/icons/lock.webp) center / contain no-repeat; }
   /* goal button + card */
   .goal-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
   .goal-btn {
@@ -202,6 +205,8 @@
     border: 2px solid rgba(255,255,255,.18); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
   .world.locked .w-hdr { filter: grayscale(.85) brightness(.55); }
   .lv .st { font-size: 10px; letter-spacing: 1px; color: var(--accent); min-height: 12px; }
+  .lv .st .i { width: 11px; height: 11px; vertical-align: -1px; }
+  .lv .lv-i { width: 26px; height: 26px; vertical-align: middle; }
   .lv.next { background: var(--accent); color: #1a1533; }
   .lv.next .st { color: #1a1533; }
   /* difficulty tiers: normal levels carry no label */
@@ -209,8 +214,9 @@
   .lv.super { background: linear-gradient(#9d6bff, #4c1d95); box-shadow: 0 4px 0 #2a0c5c, 0 0 12px rgba(180,108,255,.7); }
   .lv.hard::after, .lv.super::after { position: absolute; top: -9px; right: -7px; font-size: 15px; line-height: 1;
     filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
-  .lv.hard::after { content: '🔥'; }
-  .lv.super::after { content: '💀'; }
+  .lv.hard::after, .lv.super::after { content: ''; width: 20px; height: 20px; background: center / contain no-repeat; }
+  .lv.hard::after { background-image: url(art/icons/hard.webp); }
+  .lv.super::after { background-image: url(art/icons/super-hard.webp); }
   .lv.hard .st, .lv.super .st { color: #fff6c8; }
   .lv.next.hard, .lv.next.super { outline: 3px solid var(--accent); outline-offset: 1px; }
   .tier-ribbon {
@@ -235,28 +241,25 @@
   .boost { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; min-width: 0;
     background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.14); box-shadow: 0 3px 0 rgba(0,0,0,.3); }
   .boost .bi { font-size: 24px; line-height: 1.1; }
+  .boost .bi .i { width: 34px; height: 34px; vertical-align: middle; }
   .boost .bn { font-size: 13px; font-weight: 700; white-space: nowrap; }
   .boost .bp { font-size: 12px; color: var(--accent); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .boost.on { background: rgba(255,211,77,.22); border-color: var(--accent); box-shadow: 0 0 12px rgba(255,211,77,.5), 0 3px 0 rgba(0,0,0,.3); }
-  .boost.on::after { content: '✓'; position: absolute; }
+  .boost.on::after { content: ''; position: absolute; }
   .boost { position: relative; }
-  .boost.on::after { top: -7px; right: -5px; background: var(--accent); color: #2b1660; border-radius: 50%;
-    width: 20px; height: 20px; font-size: 13px; line-height: 20px; font-weight: 900; }
+  .boost.on::after { top: -8px; right: -6px; width: 22px; height: 22px; background: url(art/icons/check.webp) center / contain no-repeat; }
   .boost:disabled { opacity: .45; filter: grayscale(.6); }
   .boost:disabled .bp { color: var(--muted); }
   button.cont { font-size: 17px; }
   .stars { font-size: 34px; letter-spacing: 6px; color: var(--accent); }
   .stars .off { color: #4a4470; }
+  .stars .i { width: 1.15em; height: 1.15em; margin: 0 -2px; }
+  .i { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -.3em; object-fit: contain; pointer-events: none; user-select: none; }
   .tag { font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
   #infBox { flex: 0 0 auto; min-width: 58px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   #infBox b { font-size: 15px; color: var(--accent); }
   #infBox b::before { content: '×'; font-size: 12px; opacity: .8; margin-right: 1px; }
-  .infIcon {
-    width: 30px; height: 24px; border-radius: 6px; display: grid; place-items: center;
-    font: 900 20px/1 system-ui, sans-serif; color: #fde68a; text-shadow: 0 1px 0 #3b1d02;
-    background: linear-gradient(160deg, #2a1745, #140f24);
-    box-shadow: 0 0 0 2px #f472b6, 0 0 0 3px #22d3ee, 0 0 10px rgba(167,139,250,.6);
-  }
+  .infIcon { width: 34px; height: 24px; object-fit: contain; display: block; }
   #infBox.pop { animation: infPop .7s ease-out; }
   @keyframes infPop { 30% { transform: scale(1.25); } to { transform: scale(1); } }
   .card h2 { font: 400 30px "Lilita One", "Fredoka", sans-serif; letter-spacing: .01em; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
@@ -266,9 +269,8 @@
   .card .row { display: flex; gap: 8px; }
   .card .row button { padding: 10px 6px; font-size: 15px; min-width: 0; }
   .coin {
-    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff3b0, #ffc93c 55%, #d99a12);
-    box-shadow: inset 0 0 0 1.5px #b07a08; vertical-align: -2px;
+    display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em;
+    background: url(art/icons/coin.webp) center / contain no-repeat;
   }
   .tools { display: flex; gap: 8px; align-items: stretch; }
   .wallet {
@@ -303,9 +305,10 @@
     position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
     background: #fff3b0; box-shadow: 0 0 6px #ffd34d; pointer-events: none;
   }
-  .wallet .coin { width: 18px; height: 18px; }
+  .wallet .coin { width: 22px; height: 22px; }
   .tool { padding: 7px 6px; line-height: 1.15; }
   .tool .ic { font-size: 18px; display: block; }
+  .tool .ic .i { width: 24px; height: 24px; display: block; margin: 0 auto; }
   .tool .nm { font-size: 12px; display: block; }
   .tool .pr { font-size: 11px; color: var(--accent); display: block; }
   .tool.active { background: var(--accent); color: #1a1533; }
@@ -376,9 +379,9 @@
   .pill { min-width: 0; flex: 0 1 auto; }
   .pill .val { padding-right: 6px; white-space: nowrap; }
   .pill-plus {
-    width: 28px; height: 28px; padding: 0; flex: none; border-radius: 8px; font: 700 20px/1 "Fredoka", sans-serif;
-    background: linear-gradient(#ffe066, #ffbe1a); color: #6b3a00; box-shadow: 0 3px 0 #c78400;
+    width: 30px; height: 30px; padding: 0; flex: none; border-radius: 50%; background: none; box-shadow: none;
   }
+  .pill-plus .i { width: 100%; height: 100%; vertical-align: top; }
   .pill.hot { background: rgba(120, 40, 10, .8); }
   .h-top .sp { flex: 1; }
   .gear {
@@ -386,7 +389,7 @@
     background: linear-gradient(#7c6cf5, #4f3fd1); border: 2px solid rgba(255,255,255,.35);
     box-shadow: 0 3px 0 #2e2391; display: grid; place-items: center;
   }
-  .gear svg { width: 26px; height: 26px; }
+  .gear .i { width: 26px; height: 26px; }
   .logo { position: relative; margin: 2px auto 0; width: min(80%, 340px); }
   .logo svg { display: block; width: 100%; height: auto; overflow: visible; }
   .twinkle { animation: twinkle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -444,7 +447,7 @@
   }
   .mcard.m-lv { background: linear-gradient(#9b6bff, #6a35e0); box-shadow: 0 6px 0 #3f1a9e, 0 10px 18px rgba(30, 10, 80, .35); }
   .mcard.m-en { background: linear-gradient(#5fe36b, #1fb33a); box-shadow: 0 6px 0 #11782a, 0 10px 18px rgba(10, 60, 20, .35); }
-  .mcard svg.mi { width: 46px; height: 46px; flex: none; }
+  .mcard .mi { width: 46px; height: 46px; flex: none; }
   .mcard .mt { flex: 1; min-width: 0; line-height: 1.1; }
   .mcard .mt b { display: block; font: 400 clamp(20px, 5.6vw, 26px) "Lilita One", sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
   .mcard .mt small { display: block; font: 600 clamp(13px, 3.6vw, 16px) "Fredoka", sans-serif; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -456,7 +459,7 @@
     background: linear-gradient(#ff9a3d, #f2611d); box-shadow: 0 6px 0 #a33a0b, 0 10px 18px rgba(80, 30, 10, .35);
   }
   .dcard.done { background: linear-gradient(#41c7b9, #1c8f9a); box-shadow: 0 6px 0 #0f5b66, 0 10px 18px rgba(10, 50, 60, .35); }
-  .dcard svg.mi { width: 38px; height: 38px; flex: none; }
+  .dcard .mi { width: 38px; height: 38px; flex: none; }
   .dcard .mt { flex: 1; min-width: 0; line-height: 1.1; }
   .dcard .mt b { display: block; font: 400 clamp(18px, 5vw, 22px) "Lilita One", sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
   .dcard .mt small { display: block; font: 600 clamp(12px, 3.4vw, 15px) "Fredoka", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -473,8 +476,8 @@
     box-shadow: 0 4px 0 #24135f; color: #fff; font: 600 15px "Fredoka", sans-serif;
     flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis;
   }
-  .dock svg { flex: none; }
-  .dock svg { width: 42px; height: 42px; }
+  .dock .i { flex: none; }
+  .dock .i { width: 42px; height: 42px; }
   @media (max-width: 440px) {
     .mcard .chev { display: none; }
     .mcard { gap: 6px; }
@@ -485,12 +488,12 @@
     .cta .tri { border-width: 17px 0 17px 26px; }
     .modes { margin: 12px 0 10px; }
     .mcard { padding: 8px 8px 8px 10px; border-radius: 18px; }
-    .mcard svg.mi { width: 34px; height: 34px; }
+    .mcard .mi { width: 34px; height: 34px; }
     .dcard { padding: 6px 10px; margin: -2px 0 10px; }
-    .dcard svg.mi { width: 30px; height: 30px; }
+    .dcard .mi { width: 30px; height: 30px; }
     .dock { padding-top: 8px; gap: 8px; }
     .dock button { flex-direction: row; justify-content: center; gap: 6px; padding: 8px 4px; font-size: 13px; border-radius: 14px; }
-    .dock svg { width: 24px; height: 24px; }
+    .dock .i { width: 24px; height: 24px; }
   }
   /* narrow phones (and Android's larger-text setting, which narrows the page) */
   @media (max-width: 390px) {
@@ -500,12 +503,12 @@
     .pill .ico { width: 26px; height: 26px; }
     .pill-plus { width: 24px; height: 24px; font-size: 17px; }
     .gear { width: 38px; height: 38px; }
-    .gear svg { width: 22px; height: 22px; }
+    .gear .i { width: 22px; height: 22px; }
     .dock { margin: 0 -10px; padding-left: 8px; padding-right: 8px; gap: 6px; }
     .dock button { flex-direction: column; gap: 2px; padding: 6px 2px 7px; font-size: 12px; border-radius: 14px; }
-    .dock svg { width: 26px; height: 26px; }
+    .dock .i { width: 26px; height: 26px; }
     .modes { gap: 8px; }
-    .mcard svg.mi { width: 34px; height: 34px; }
+    .mcard .mi { width: 34px; height: 34px; }
   }
   @media (max-width: 340px) {
     .h-top { gap: 4px; }
@@ -530,6 +533,7 @@
   .skin.wide { text-align: center; }
   .sw-ico { display: grid; place-items: center; min-height: 48px; border-radius: 12px; background: rgba(0,0,0,.25); }
   .sw-ico span { font-size: 28px; }
+  .sw-ico .i { width: 44px; height: 44px; vertical-align: middle; }
   .tabs { display: flex; gap: 6px; }
   .tabs .tab { padding: 8px 4px; font-size: 14px; min-width: 0; }
   .tabs .tab.on { background: linear-gradient(#fff07a, #ffd21f 50%, #ffb800); color: #2b1660; box-shadow: 0 3px 0 #c98200; }
@@ -540,6 +544,7 @@
     text-shadow: 0 1px 0 rgba(0,0,0,.4); }
   /* ---------- rewards ---------- */
   .streak { color: #ffb27a; font-weight: 700; font-size: 14px; }
+  .chest .i { width: 64px; height: 64px; display: block; }
   .chest {
     font-size: 54px; line-height: 1; background: none; padding: 4px; flex: none; align-self: center;
     animation: wiggle 1.2s ease-in-out infinite;
@@ -565,25 +570,25 @@
 <body>
 <div id="app">
   <header>
-    <button id="homeBtn" title="Home (M)" aria-label="Home">🏠</button>
+    <button id="homeBtn" title="Home (M)" aria-label="Home"><img class="i" src="art/icons/home.webp" alt="" draggable="false"></button>
     <div class="stat"><small>Score</small><b id="score">0</b></div>
-    <div class="stat" id="bestBox" title="Scoreboard"><small id="bestLabel">Best 🏆</small><b id="best">0</b></div>
-    <div class="stat" id="infBox" title="∞ blocks collected"><span class="infIcon">∞</span><b id="infCount">0</b></div>
+    <div class="stat" id="bestBox" title="Scoreboard"><small id="bestLabel">Best <img class="i" src="art/icons/trophy.webp" alt="" draggable="false"></small><b id="best">0</b></div>
+    <div class="stat" id="infBox" title="∞ blocks collected"><img class="i infIcon" src="art/icons/infinity.webp" alt="" draggable="false"><b id="infCount">0</b></div>
   </header>
   <div id="wrap"><canvas id="c"></canvas></div>
   <div class="hint" id="hint">Tap a column to shoot. Matching numbers merge.</div>
   <div id="sideSpot"></div>
   <div class="tools">
     <div class="wallet" id="wallet" title="Coins: earned from combos"><span class="coin"></span><span id="coins">0</span></div>
-    <button class="tool" id="tSwap" title="Swap any two blocks on the board"><span class="ic">⇄</span><span class="nm">Swap</span><span class="pr">200</span></button>
-    <button class="tool" id="tHammer" title="Smash any block (H)"><span class="ic">🔨</span><span class="nm">Hammer</span><span class="pr">250</span></button>
-    <button class="tool" id="tUndo" title="Undo the last play (U / Ctrl+Z)"><span class="ic">↶</span><span class="nm">Undo</span><span class="pr">25</span></button>
+    <button class="tool" id="tSwap" title="Swap any two blocks on the board"><span class="ic"><img class="i" src="art/icons/swap.webp" alt="" draggable="false"></span><span class="nm">Swap</span><span class="pr">200</span></button>
+    <button class="tool" id="tHammer" title="Smash any block (H)"><span class="ic"><img class="i" src="art/icons/hammer.webp" alt="" draggable="false"></span><span class="nm">Hammer</span><span class="pr">250</span></button>
+    <button class="tool" id="tUndo" title="Undo the last play (U / Ctrl+Z)"><span class="ic"><img class="i" src="art/icons/undo.webp" alt="" draggable="false"></span><span class="nm">Undo</span><span class="pr">25</span></button>
   </div>
   <footer>
     <div class="next"><span class="lbl">Next</span><div id="nextTile"></div><div id="nextTile2" title="After that"></div></div>
-    <button id="swapBtn" title="Switch current and next tile (S) — free" aria-label="Switch">⇅<span class="sw-t"> Switch</span></button>
-    <button id="restartBtn" title="Restart (N)" aria-label="Restart">↻</button>
-    <button id="helpBtn" title="How to play" aria-label="How to play">?</button>
+    <button id="swapBtn" title="Switch current and next tile (S) — free" aria-label="Switch"><img class="i" src="art/icons/switch.webp" alt="" draggable="false"><span class="sw-t"> Switch</span></button>
+    <button id="restartBtn" title="Restart (N)" aria-label="Restart"><img class="i" src="art/icons/restart.webp" alt="" draggable="false"></button>
+    <button id="helpBtn" title="How to play" aria-label="How to play"><img class="i" src="art/icons/question.webp" alt="" draggable="false"></button>
   </footer>
 </div>
 
@@ -593,8 +598,8 @@
 <div id="overlay">
   <div class="card-wrap">
     <div class="card" id="card"></div>
-    <button class="x-btn" id="xBtn" aria-label="Close">✕</button>
-    <button class="back-btn" id="backBtn" aria-label="Back">‹</button>
+    <button class="x-btn" id="xBtn" aria-label="Close"><img class="i" src="art/icons/close.webp" alt="" draggable="false"></button>
+    <button class="back-btn" id="backBtn" aria-label="Back"><img class="i" src="art/icons/back.webp" alt="" draggable="false"></button>
   </div>
 </div>
 
@@ -662,16 +667,16 @@
   const STYLE_KEY = 'mergeQuest.style.v1';
   const STYLE_ITEMS = {
     fx: [
-      { id: 'bubbles', name: 'Bubbles', icon: '🫧', price: 0 },
-      { id: 'stars', name: 'Stars', icon: '⭐', price: 600 },
-      { id: 'hearts', name: 'Hearts', icon: '💖', price: 700 },
-      { id: 'confetti', name: 'Confetti', icon: '🎊', price: 800 },
+      { id: 'bubbles', name: 'Bubbles', icon: ic('fx-bubbles'), price: 0 },
+      { id: 'stars', name: 'Stars', icon: ic('fx-stars'), price: 600 },
+      { id: 'hearts', name: 'Hearts', icon: ic('fx-hearts'), price: 700 },
+      { id: 'confetti', name: 'Confetti', icon: ic('fx-confetti'), price: 800 },
     ],
     trail: [
-      { id: 'none', name: 'None', icon: '▫️', price: 0 },
-      { id: 'sparkle', name: 'Sparkle', icon: '✨', price: 500 },
-      { id: 'comet', name: 'Comet', icon: '☄️', price: 700 },
-      { id: 'rainbow', name: 'Rainbow', icon: '🌈', price: 900 },
+      { id: 'none', name: 'None', icon: ic('no'), price: 0 },
+      { id: 'sparkle', name: 'Sparkle', icon: ic('trail-sparkle'), price: 500 },
+      { id: 'comet', name: 'Comet', icon: ic('trail-comet'), price: 700 },
+      { id: 'rainbow', name: 'Rainbow', icon: ic('trail-rainbow'), price: 900 },
     ],
   };
   const FACES_PRICE = 1500;
@@ -1161,7 +1166,7 @@
     document.body.dataset.world = mode === 'level' && lv ? worldKey(lv.n) : 'basics';
     if (sideReady && !homeOpen()) side.attach();
     const sTxt = shortScore(score), bTxt = mode === 'daily' ? dayLabel(lv.day) : mode === 'level' ? String(lv.n) : shortScore(best);
-    $('bestLabel').textContent = mode === 'daily' ? 'Daily' : mode === 'level' ? 'Level' : 'Best 🏆';
+    $('bestLabel').innerHTML = mode === 'daily' ? 'Daily' : mode === 'level' ? 'Level' : 'Best ' + ic('trophy');
     if (sTxt !== $('score').textContent || bTxt !== $('best').textContent) {
       $('score').textContent = sTxt;
       $('best').textContent = bTxt;
@@ -1197,9 +1202,9 @@
       // The goal sits behind the 🎯 button (red dot = a goal is active; it pulses
       // until the goal card has been opened this attempt). Shots stay in view.
       $('hint').innerHTML = `<div class="goal-row">
-        <button class="goal-btn" id="goalBtn" aria-label="Show goal">🎯 Goal<span class="dot${lv.goalSeen ? '' : ' new'}"></span></button>
+        <button class="goal-btn" id="goalBtn" aria-label="Show goal">${ic('goal')} Goal<span class="dot${lv.goalSeen ? '' : ' new'}"></span></button>
         ${tr ? `<span class="tier-pill ${L.tier}">${tr.icon} ${L.tier === 'super' ? 'SUPER HARD' : 'HARD'}</span>` : ''}
-        <span class="meta">${lv.shots ? `<b>${lv.shotsLeft}</b> shot${lv.shotsLeft === 1 ? '' : 's'} left` : 'No shot limit'}${toStone ? ` · 🪨 in <b>${toStone}</b>` : ''}${toSnow ? ` · ❄️ in <b>${toSnow}</b>` : ''}</span>
+        <span class="meta">${lv.shots ? `<b>${lv.shotsLeft}</b> shot${lv.shotsLeft === 1 ? '' : 's'} left` : 'No shot limit'}${toStone ? ` · ${ic('stone')} in <b>${toStone}</b>` : ''}${toSnow ? ` · ${ic('snow')} in <b>${toSnow}</b>` : ''}</span>
       </div>`;
       $('goalBtn').onclick = showGoal;
       return;
@@ -1405,7 +1410,7 @@
     if (n >= THAW_GOAL && !got.thaw) {
       got.thaw = Date.now(); store.set(BOUNTY_KEY, JSON.stringify(got));
       setCoins(coins + THAW_PAY); launchCoins(THAW_PAY);
-      toast(`🏅 ${THAW_GOAL} blocks thawed! +${THAW_PAY} coins`);
+      toast(`${ic('medal')} ${THAW_GOAL} blocks thawed! +${THAW_PAY} coins`);
     }
   }
   function milestoneCheck(v) {
@@ -1415,25 +1420,25 @@
       got[at] = Date.now();
       store.set(BOUNTY_KEY, JSON.stringify(got));
       setCoins(coins + pay); launchCoins(pay);
-      toast(`🏅 First ${fmt(at)}! +${pay} coins`);
+      toast(`${ic('medal')} First ${fmt(at)}! +${pay} coins`);
     }
   }
   let toastTimer = 0;
   function toast(text) {
     const el = $('toast');
-    el.textContent = text; el.classList.add('show');
+    el.innerHTML = text;           // may hold icons; only ever our own text el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
   function showMilestones() {
     const got = loadBounties();
     showOverlay(`
-      <h2>🏅 Milestones</h2>
+      <h2>${ic('medal')} Milestones</h2>
       <p>One-time bounties, in any mode.</p>
       <ul class="ms-list">${MILESTONES.map(([at, pay]) => `
-        <li class="${got[at] ? 'done' : ''}"><span>${got[at] ? '✅' : '🔒'} First <b>${fmt(at)}</b> block</span>
+        <li class="${got[at] ? 'done' : ''}"><span>${got[at] ? ic('check') : ic('lock')} First <b>${fmt(at)}</b> block</span>
         <span>${got[at] ? 'Claimed' : `<span class="coin"></span> ${pay}`}</span></li>`).join('')}
-        <li class="${got.thaw ? 'done' : ''}"><span>${got.thaw ? '✅' : '❄️'} Thaw <b>${THAW_GOAL}</b> frozen blocks${got.thaw ? '' : ` (${Math.min(THAW_GOAL, parseInt(store.get(THAW_KEY) || '0', 10) || 0)}/${THAW_GOAL})`}</span>
+        <li class="${got.thaw ? 'done' : ''}"><span>${got.thaw ? ic('check') : ic('ice')} Thaw <b>${THAW_GOAL}</b> frozen blocks${got.thaw ? '' : ` (${Math.min(THAW_GOAL, parseInt(store.get(THAW_KEY) || '0', 10) || 0)}/${THAW_GOAL})`}</span>
         <span>${got.thaw ? 'Claimed' : `<span class="coin"></span> ${THAW_PAY}`}</span></li></ul>
       <button class="primary" id="closeBtn">Close</button>`, '', { close: hideOverlay });
     $('closeBtn').onclick = hideOverlay;
@@ -1517,7 +1522,7 @@
     { cols: 5, rows: 6, goal: ['thaw', 7], shots: 5, spawn: 4, start: [[F(8), 2, F(4)], [F(16), 4], [2, F(8), F(2)], [F(4), 8], [F(32), 2]], tier: 'hard', intro: 'A frozen wall, and only 5 shots. Every merge has to thaw something.' },
     { cols: 5, rows: 6, goal: ['make', 128], shots: 60, spawn: 4, intro: 'A breather. No ice at all!' },
     { cols: 5, rows: 7, goal: ['break', 3], shots: 12, spawn: 4, start: [[S, F(8)], [4, S], [F(16), 2], [S, 8], [F(8)]], intro: 'Stones and ice together. Stones block, ice rewards — the same merges crack both.' },
-    { cols: 5, rows: 7, goal: ['score', 600], shots: 30, spawn: 5, start: [[F(32), S], [8], [F(64)], [4, S], [F(32)]], gift: { heater: 1 }, intro: 'Here\'s a free 🔥 Heater booster: pick it to thaw every frozen block before you start. (It can\'t be used on Thaw goals.)' },
+    { cols: 5, rows: 7, goal: ['score', 600], shots: 30, spawn: 5, start: [[F(32), S], [8], [F(64)], [4, S], [F(32)]], gift: { heater: 1 }, intro: 'Here\'s a free ' + ic('heater') + ' Heater booster: pick it to thaw every frozen block before you start. (It can\'t be used on Thaw goals.)' },
     { cols: 5, rows: 7, goal: ['thaw', 6], shots: 17, spawn: 5, snowEvery: 5, start: [[F(8)], [F(4)], [], [F(16)], [F(2)]], intro: 'Snowfall! A frozen block drops in every few shots. The bar shows when.' },
     { cols: 5, rows: 7, goal: ['make', 512], shots: 64, spawn: 5, snowEvery: 6, start: [[S], [F(16)], [S], [F(16)], [S]], tier: 'super', intro: 'Heavy snow and stones. Keep the board moving.' },
     { cols: 5, rows: 7, goal: ['make', 1024], shots: 0, spawn: 6, snowEvery: 6, start: [[F(64)], [], [F(64)], [], [F(64)]], chest: { coins: 300, hammer: 1, swap: 1 }, intro: 'Frost Peaks finale: make a 1024 in the snowfall. No shot limit.' },
@@ -1532,8 +1537,8 @@
   // Difficulty tiers, as in Candy Crush / Royal Match: normal levels carry no
   // label; Hard and Super Hard are flagged loudly and pay more.
   const TIERS = {
-    hard:  { name: 'Hard level', icon: '🔥', mult: 2, frame: '#ff6b4a' },
-    super: { name: 'Super Hard level', icon: '💀', mult: 3, frame: '#b46cff' },
+    hard:  { name: 'Hard level', icon: ic('hard'), mult: 2, frame: '#ff6b4a' },
+    super: { name: 'Super Hard level', icon: ic('super-hard'), mult: 3, frame: '#b46cff' },
   };
   const levelTier = L => (L && TIERS[L.tier]) || null;
   // First-clear coins: 30 a level (×2 Hard, ×3 Super Hard), 150 for a world
@@ -1568,8 +1573,8 @@
   // what the next step of the ladder gives, for the win screen
   function streakLine(s) {
     const now = perkText(s);
-    if (now) return `🔥 Streak ${s}: next level starts with a ${now}`;
-    return `🔥 Streak ${s} — ${3 - s} more win${3 - s === 1 ? '' : 's'} for a free Hammer`;
+    if (now) return `${ic('streak')} Streak ${s}: next level starts with a ${now}`;
+    return `${ic('streak')} Streak ${s} — ${3 - s} more win${3 - s === 1 ? '' : 's'} for a free Hammer`;
   }
   const totalStars = pr => Object.values(pr.stars).reduce((a, b) => a + b, 0);
 
@@ -1728,9 +1733,9 @@
       <h2>Daily complete!</h2>
       ${starHtml(stars)}
       ${reward ? `<p><span class="coin"></span> <b>+${reward}</b> coins</p>` : '<p>Already claimed today. Replay for more stars!</p>'}
-      <p>📅 Dailies won: <b>${total}</b>. A new board arrives tomorrow.</p>
-      <button class="primary" id="homeBtn2">🏠 Home</button>
-      <button id="replayBtn">↻ Replay</button>`, '', { close: showHome });
+      <p>${ic('daily')} Dailies won: <b>${total}</b>. A new board arrives tomorrow.</p>
+      <button class="primary" id="homeBtn2">${ic('home')} Home</button>
+      <button id="replayBtn">${ic('restart')} Replay</button>`, '', { close: showHome });
     $('homeBtn2').onclick = showHome;
     $('replayBtn').onclick = () => startDaily(day);
   }
@@ -1742,9 +1747,9 @@
       <h2>${why}</h2>
       <p>${goalText(levelDef())}</p>
       ${continueHtml(why)}
-      <button class="${canContinue(why) ? '' : 'primary'}" id="retryBtn">↻ Try again</button>
-      ${canUndo ? `<button id="goUndo">↶ Undo last shot${priceOf('undo') ? ` <span class="coin"></span> ${COST.undo}` : ' (free)'}</button>` : ''}
-      <button id="homeBtn2">🏠 Home</button>`, '', { close: showHome });
+      <button class="${canContinue(why) ? '' : 'primary'}" id="retryBtn">${ic('restart')} Try again</button>
+      ${canUndo ? `<button id="goUndo">${ic('undo')} Undo last shot${priceOf('undo') ? ` <span class="coin"></span> ${COST.undo}` : ' (free)'}</button>` : ''}
+      <button id="homeBtn2">${ic('home')} Home</button>`, '', { close: showHome });
     $('homeBtn2').onclick = showHome;
     wireContinue(why);
     $('retryBtn').onclick = () => startDaily(lv.day);
@@ -1786,10 +1791,10 @@
   // ---------- pre-level boosters (picked on the start screen) ----------
   // Paid from stock bought in the Shop first, otherwise with coins when Play is pressed.
   const BOOSTERS = [
-    { id: 'shots', icon: '➕', name: '+3 Shots', price: 150 },
-    { id: 'wild', icon: '🌈', name: 'Wild Tile', price: 300 },
-    { id: 'hammer', icon: '🔨', name: 'Hammer', price: 250 },
-    { id: 'heater', icon: '🔥', name: 'Heater', price: 250, ice: true },
+    { id: 'shots', icon: ic('shots'), name: '+3 Shots', price: 150 },
+    { id: 'wild', icon: ic('wild'), name: 'Wild Tile', price: 300 },
+    { id: 'hammer', icon: ic('hammer'), name: 'Hammer', price: 250 },
+    { id: 'heater', icon: ic('heater'), name: 'Heater', price: 250, ice: true },
   ];
   let picked = new Set();
   // Why a booster can't be picked here ('' = it can).
@@ -1804,7 +1809,7 @@
     .reduce((a, b) => a + b.price, 0);
   function boosterHtml(L) {
     if (L.queue) return '';            // scripted tutorial levels (fixed tiles): no boosters
-    if (L.noHelpers) return '<p class="tier-note">🚫 No boosters or helpers on this level.</p>';
+    if (L.noHelpers) return '<p class="tier-note">' + ic('no') + ' No boosters or helpers on this level.</p>';
     const icy = L.snowEvery || allTiles().some(t => isFrozen(t.v));
     return `<div class="boost-head">Boosters</div><div class="boost-row">${BOOSTERS.filter(b => !b.ice || icy).map(b => {
       const block = boosterBlock(b, L), own = b.id !== 'hammer' && inv[b.id] > 0;
@@ -1834,7 +1839,7 @@
         if (b.id === 'wild') { nxt2 = nxt; nxt = cur; cur = WILD; resetShooter(); }
         if (b.id === 'heater') for (const t of allTiles()) if (isFrozen(t.v)) thaw(t);
       }
-      if (picked.size) toast('🚀 Boosters ready!');
+      if (picked.size) toast(ic('motion') + ' Boosters ready!');
       if (picked.has('heater')) setTimeout(() => { if (!busy) { busy = true; resolve(allTiles().map(t => find(t))).then(cb => { rewardCombo(cb); finishTurn(); }); } }, 250);
       picked = new Set();
       hideOverlay(); save(); updateHud();
@@ -1861,9 +1866,9 @@
     const L = levelDef(), tr = levelTier(L), g = goalProgress(L);
     lv.goalSeen = true;
     const pct = g.target ? Math.min(100, Math.round((g.target > 2 && L.goal[0] === 'make' ? Math.log2(g.now) / Math.log2(g.target) : g.now / g.target) * 100)) : 0;
-    const facts = [lv.shots ? `🎯 <b>${lv.shotsLeft}</b> shot${lv.shotsLeft === 1 ? '' : 's'} left` : '♾️ No shot limit'];
-    if (L.stoneEvery) facts.push(`🪨 stone in <b>${L.stoneEvery - (lv.used % L.stoneEvery)}</b>`);
-    if (L.snowEvery) facts.push(`❄️ snow in <b>${L.snowEvery - (lv.used % L.snowEvery)}</b>`);
+    const facts = [lv.shots ? `${ic('goal')} <b>${lv.shotsLeft}</b> shot${lv.shotsLeft === 1 ? '' : 's'} left` : ic('infinity') + ' No shot limit'];
+    if (L.stoneEvery) facts.push(`${ic('stone')} stone in <b>${L.stoneEvery - (lv.used % L.stoneEvery)}</b>`);
+    if (L.snowEvery) facts.push(`${ic('snow')} snow in <b>${L.snowEvery - (lv.used % L.snowEvery)}</b>`);
     showOverlay(`
       ${tr ? `<div class="tier-ribbon">${tr.icon} ${tr.name.toUpperCase()} ${tr.icon}</div>` : ''}
       <div class="tag">${mode === 'daily' ? `Daily challenge · ${dayLabel(lv.day)}` : `Level ${lv.n}`} · Goal</div>
@@ -1886,9 +1891,9 @@
       <h2 class="goal">${goalText(L)}</h2>
       ${L.intro ? `<p>${L.intro}</p>` : ''}
       ${mode === 'daily' ? `<p>Today's board is the same for every player.${loadDaily().won[lv.day] === undefined ? ` First win pays <span class="coin"></span> <b>${DAILY_REWARD}</b>.` : ' Already won today: play for stars.'}</p>` : ''}
-      ${L.stoneEvery ? `<p>🪨 A stone rolls in every <b>${L.stoneEvery}</b> shots.</p>` : ''}
-      ${L.snowEvery ? `<p>❄️ Snowfall: a frozen block drops in every <b>${L.snowEvery}</b> shots.</p>` : ''}
-      ${levelPerks ? `<p class="streak">🔥 Win streak bonus: ${levelPerks}</p>` : ''}
+      ${L.stoneEvery ? `<p>${ic('stone')} A stone rolls in every <b>${L.stoneEvery}</b> shots.</p>` : ''}
+      ${L.snowEvery ? `<p>${ic('snow')} Snowfall: a frozen block drops in every <b>${L.snowEvery}</b> shots.</p>` : ''}
+      ${levelPerks ? `<p class="streak">${ic('streak')} Win streak bonus: ${levelPerks}</p>` : ''}
       <p>${L.shots ? `<b>${L.shots}</b> shots` : 'No shot limit'}${free.length ? ' · ' + free.join(', ') : ''}</p>
       ${levelTier(L) ? `<p class="tier-note">${levelTier(L).icon} Coin reward ×${levelTier(L).mult}.${L.noHelpers ? '' : ' Boosters can help!'}</p>` : ''}
       ${boosterHtml(L)}
@@ -1910,7 +1915,7 @@
     const left = lv.shotsLeft / lv.shots;
     return left >= 0.4 ? 3 : left >= 0.15 ? 2 : 1;
   }
-  const starHtml = n => `<div class="stars">${[1, 2, 3].map(i => i <= n ? '★' : '<span class="off">★</span>').join('')}</div>`;
+  const starHtml = n => `<div class="stars">${[1, 2, 3].map(i => ic(i <= n ? 'star' : 'star-empty')).join('')}</div>`;
 
   // Chest coins are already saved; until the chest is opened the wallet just
   // doesn't show them. Leaving the screen unopened shows them without the fly-in.
@@ -1954,15 +1959,15 @@
     banner = { text: grad ? 'You graduated!' : finale ? 'World complete!' : 'Level complete!', life: 2 };
     showOverlay(`
       <div class="tag">Level ${n}</div>
-      <h2>${grad ? '🎓 You graduated!' : finale ? `🏆 ${worldOf(n).name} cleared!` : 'Level complete!'}</h2>
+      <h2>${grad ? ic('grad') + ' You graduated!' : finale ? `${ic('trophy')} ${worldOf(n).name} cleared!` : 'Level complete!'}</h2>
       ${starHtml(stars)}
       ${reward ? `<p><span class="coin"></span> <b>+${reward}</b> coins${firstClear && levelTier(L) ? ` · ${levelTier(L).icon} ×${levelTier(L).mult} bonus` : ''}</p>` : '<p>Replay for more stars!</p>'}
       ${firstClear && !last ? `<p class="streak">${streakLine(pr.streak)}</p>` : ''}
-      ${chest ? `<button class="chest" id="chestBtn" aria-label="Open the chest">🎁</button><p id="chestTxt">Checkpoint chest! Tap to open.</p>` : ''}
+      ${chest ? `<button class="chest" id="chestBtn" aria-label="Open the chest">${ic('chest')}</button><p id="chestTxt">Checkpoint chest! Tap to open.</p>` : ''}
       ${nextWorld ? `<p>A new world is open: <b>${nextWorld}</b>. Endless is unlocked too, whenever you want it.</p>` : ''}
       ${last ? '<p>You\'ve cleared every world. Endless mode is the real test — see how far you get!</p>' : ''}
-      ${last ? '<button class="primary" id="endlessBtn">∞ Play Endless</button>' : `<button class="primary" id="nextBtn">${nextWorld ? `Enter ${nextWorld}` : 'Next level'}</button>`}
-      <div class="row"><button id="replayBtn">↻ Replay</button><button id="mapBtn">🗺️ Map</button><button id="homeBtn2">🏠</button></div>`, '', { close: showMap });
+      ${last ? '<button class="primary" id="endlessBtn">' + ic('infinity') + ' Play Endless</button>' : `<button class="primary" id="nextBtn">${nextWorld ? `Enter ${nextWorld}` : 'Next level'}</button>`}
+      <div class="row"><button id="replayBtn">${ic('restart')} Replay</button><button id="mapBtn">${ic('map')} Map</button><button id="homeBtn2">${ic('home')}</button></div>`, '', { close: showMap });
     if (last) $('endlessBtn').onclick = playEndless;
     else $('nextBtn').onclick = () => startLevel(n + 1);
     $('replayBtn').onclick = () => startLevel(n);
@@ -1971,7 +1976,7 @@
     if (chest) $('chestBtn').onclick = () => {
       const b = $('chestBtn');
       if (b.classList.contains('open')) return;
-      b.classList.add('open'); b.textContent = '✨';
+      b.classList.add('open'); b.innerHTML = ic('chest-open');
       releaseChest(true);
       const items = ['hammer', 'swap'].filter(k => chest[k]).map(k => `+${chest[k]} ${k[0].toUpperCase() + k.slice(1)}`);
       $('chestTxt').innerHTML = `<span class="loot"><span class="coin"></span> +${chest.coins} · ${items.join(' · ')}</span><br>Helpers are saved for whenever you need them.`;
@@ -1986,7 +1991,7 @@
   function continueHtml(why) {
     if (!canContinue(why)) return '';
     const price = continuePrice(), ok = coins >= price;
-    return `<button class="primary cont" id="contBtn" ${ok ? '' : 'disabled'}>➕${CONTINUE_SHOTS} shots · <span class="coin"></span> ${price}</button>
+    return `<button class="primary cont" id="contBtn" ${ok ? '' : 'disabled'}>${ic('plus')} ${CONTINUE_SHOTS} shots · <span class="coin"></span> ${price}</button>
       ${ok ? '' : `<p class="small">You need ${(price - coins).toLocaleString()} more coins.</p>`}`;
   }
   function wireContinue(why) {
@@ -2031,12 +2036,12 @@
       <div class="tag">Level ${n}</div>
       <h2>${easy ? 'So close!' : why}</h2>
       <p>${easy ? 'Have another go — you\'ve got this.' : goalText(levelDef())}</p>
-      ${dropped ? `<p class="streak">🔥 Win streak down to ${pr.streak}</p>` : ''}
+      ${dropped ? `<p class="streak">${ic('streak')} Win streak down to ${pr.streak}</p>` : ''}
       ${continueHtml(why)}
-      <button class="${canContinue(why) ? '' : 'primary'}" id="retryBtn">↻ Try again</button>
-      ${canUndo ? `<button id="goUndo">↶ Undo last shot${priceOf('undo') ? ` <span class="coin"></span> ${COST.undo}` : ' (free)'}</button>` : ''}
+      <button class="${canContinue(why) ? '' : 'primary'}" id="retryBtn">${ic('restart')} Try again</button>
+      ${canUndo ? `<button id="goUndo">${ic('undo')} Undo last shot${priceOf('undo') ? ` <span class="coin"></span> ${COST.undo}` : ' (free)'}</button>` : ''}
       ${canSkip ? '<button id="skipBtn">Skip this level</button>' : ''}
-      <div class="row"><button id="mapBtn">🗺️ Map</button><button id="homeBtn2">🏠 Home</button></div>`, '', { close: showMap });
+      <div class="row"><button id="mapBtn">${ic('map')} Map</button><button id="homeBtn2">${ic('home')} Home</button></div>`, '', { close: showMap });
     $('homeBtn2').onclick = showHome;
     wireContinue(why);
     $('retryBtn').onclick = () => startLevel(n);
@@ -2055,19 +2060,19 @@
     const cell = n => {
       const L = LEVELS[n - 1], open = unlocked(n, pr), st = pr.stars[n];
       const cls = ['lv', n === next ? 'next' : '', L.tier || ''].join(' ');
-      const label = L.grad ? '🎓' : n === LEVELS.length ? '🏆' : L.chest && !pr.cleared[n] ? '🎁' : open ? n : '🔒';
-      return `<button class="${cls}" data-n="${n}" ${open ? '' : 'disabled'}>${label}<span class="st">${st === undefined ? '' : '★'.repeat(st) || '–'}</span></button>`;
+      const label = L.grad ? ic('grad', 'lv-i') : n === LEVELS.length ? ic('trophy', 'lv-i') : L.chest && !pr.cleared[n] ? ic('chest', 'lv-i') : open ? n : ic('lock', 'lv-i');
+      return `<button class="${cls}" data-n="${n}" ${open ? '' : 'disabled'}>${label}<span class="st">${st === undefined ? '' : ic('star').repeat(st) || '–'}</span></button>`;
     };
     const worlds = WORLDS.map((w, i) => {
       let html = '', got = 0;
       for (let n = w.from; n <= w.to; n++) { html += cell(n); got += pr.stars[n] || 0; }
       const locked = !unlocked(w.from, pr);
-      return `<div class="world${locked ? ' locked' : ''}" id="world${i + 1}"><div class="w-hdr" style="background-image:url(art/bg/map-${WORLD_KEYS[i]}.webp)"></div><h3>World ${i + 1}: ${w.name}<span>${locked ? '🔒' : `★ ${got}/${(w.to - w.from + 1) * 3}`}</span></h3>
+      return `<div class="world${locked ? ' locked' : ''}" id="world${i + 1}"><div class="w-hdr" style="background-image:url(art/bg/map-${WORLD_KEYS[i]}.webp)"></div><h3>World ${i + 1}: ${w.name}<span>${locked ? ic('lock') : `${ic('star')} ${got}/${(w.to - w.from + 1) * 3}`}</span></h3>
         <div class="lv-grid">${html}</div></div>`;
     }).join('');
     showOverlay(`
-      <h2>🗺️ Levels</h2>
-      <p>★ ${totalStars(pr)} / ${LEVELS.length * 3}</p>
+      <h2>${ic('map')} Levels</h2>
+      <p>${ic('star')} ${totalStars(pr)} / ${LEVELS.length * 3}</p>
       <div class="worlds">${worlds}</div>
       <button id="closeBtn">Close</button>`, '', { close: closeMap });
     for (const b of document.querySelectorAll('.lv[data-n]')) b.onclick = () => startLevel(+b.dataset.n);
@@ -2097,6 +2102,16 @@
   const homeOpen = () => $('home').classList.contains('show');
 
   // Cute tile characters for the home screen (inline SVG).
+  // Icons drawn on the board canvas: loaded on first use, drawn once ready.
+  const boardIcons = {};
+  function boardIcon(name) {
+    if (!boardIcons[name]) { boardIcons[name] = new Image(); boardIcons[name].src = `art/icons/${name}.webp`; }
+    const im = boardIcons[name];
+    return im.complete && im.naturalWidth ? im : null;
+  }
+  // Painted icon (art/icons, cut by tools/cut-icons.py), sized like the text around it.
+  function ic(name, cls = '') { return `<img class="i${cls ? ' ' + cls : ''}" src="art/icons/${name}.webp" alt="" draggable="false">`; }
+
   // ---------- home-screen buddies ----------
   // Painted characters (art/chars, made by tools/cut-poses.py). Each has a
   // personality: its own idle bob, blink rhythm and signature move (played now
@@ -2324,18 +2339,18 @@
 
   sideReady = true;
 
-  const ICONS = {
-    cal: `<svg class="mi" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="34" rx="7" fill="#fff" stroke="#c2410c" stroke-width="2.5"/><path d="M5 16a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v4H5z" fill="#ef4444"/><rect x="13" y="4" width="5" height="10" rx="2.5" fill="#7c2d12"/><rect x="30" y="4" width="5" height="10" rx="2.5" fill="#7c2d12"/><path d="M15 31l6 6 12-12" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    shop: `<svg viewBox="0 0 48 48"><path d="M24 5C12 5 4 13 4 23c0 9 7 15 14 15 3 0 4-2 4-4s-1-3-1-5 2-3 4-3h6c7 0 13-4 13-11C44 10 35 5 24 5z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><circle cx="14" cy="21" r="4" fill="#ef4444"/><circle cx="20" cy="12" r="4" fill="#3b82f6"/><circle cx="31" cy="12" r="4" fill="#22c55e"/><circle cx="37" cy="21" r="4" fill="#a855f7"/></svg>`,
-    coin: `<svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#e09a10"/><circle cx="16" cy="15" r="13" fill="#ffd23f"/><circle cx="16" cy="15" r="9" fill="#ffc21a" stroke="#e8a40e" stroke-width="2"/><path d="M11 11a7 7 0 0 1 6-3" stroke="#fff3b0" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-    star: `<svg class="ico" viewBox="0 0 32 32"><path d="M16 2l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L16 23.6 7.6 28l1.6-9.4L2.4 12l9.4-1.4z" fill="#ffc21a" stroke="#d98a00" stroke-width="2" stroke-linejoin="round"/><path d="M16 7l2.5 5.2 4 .6" stroke="#fff3b0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-    fire: `<svg class="ico" viewBox="0 0 32 32"><path d="M16 3c2 6 9 8 9 16a9 9 0 0 1-18 0c0-5 3-7 4-10 1 3 2 4 3 4 0-4 0-7 2-10z" fill="#ff7a1a"/><path d="M16 14c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-4 3-6 0 2 1 3 2 3 0-2 0-4 0-6z" fill="#ffd23f"/></svg>`,
-    gear: `<svg viewBox="0 0 24 24"><path fill="#fff" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>`,
-    trophy: `<svg class="mi" viewBox="0 0 48 48"><path d="M12 8h24v8a12 12 0 0 1-24 0z" fill="#ffc21a" stroke="#c77c00" stroke-width="2"/><path d="M12 11H5c0 8 4 11 9 11M36 11h7c0 8-4 11-9 11" fill="none" stroke="#ffc21a" stroke-width="4" stroke-linecap="round"/><rect x="21" y="27" width="6" height="8" fill="#e0a010"/><rect x="14" y="35" width="20" height="7" rx="2" fill="#ffc21a" stroke="#c77c00" stroke-width="2"/><path d="M16 11v5a8 8 0 0 0 4 6.5" stroke="#fff3b0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-    inf: `<svg class="mi" viewBox="0 0 48 48"><path d="M24 24c-5-7-9-10-13-10a10 10 0 0 0 0 20c4 0 8-3 13-10s9-10 13-10a10 10 0 0 1 0 20c-4 0-8-3-13-10z" fill="none" stroke="#b96f00" stroke-width="10" stroke-linecap="round"/><path d="M24 24c-5-7-9-10-13-10a10 10 0 0 0 0 20c4 0 8-3 13-10s9-10 13-10a10 10 0 0 1 0 20c-4 0-8-3-13-10z" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/></svg>`,
-    medal: `<svg viewBox="0 0 48 48"><path d="M14 3h8l4 14h-8zM34 3h-8l-4 14h8z" fill="#3b82f6"/><path d="M22 3h4l-2 9z" fill="#ef4444"/><circle cx="24" cy="30" r="14" fill="#e09a10"/><circle cx="24" cy="29" r="12" fill="#ffc21a"/><path d="M24 21l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z" fill="#fff3b0"/></svg>`,
-    chart: `<svg viewBox="0 0 48 48"><rect x="5" y="22" width="11" height="22" rx="3" fill="#ff9f1a"/><rect x="18.5" y="8" width="11" height="36" rx="3" fill="#ffc21a"/><rect x="32" y="16" width="11" height="28" rx="3" fill="#38bdf8"/><rect x="18.5" y="8" width="4" height="36" rx="2" fill="#fff" opacity=".35"/></svg>`,
-    book: `<svg viewBox="0 0 48 48"><path d="M9 8a4 4 0 0 1 4-4h26v36H13a4 4 0 0 0-4 4z" fill="#a855f7"/><path d="M9 44a4 4 0 0 1 4-4h26v4z" fill="#f3e8ff"/><path d="M13 4h4v36h-4z" fill="#7e22ce"/><text x="28" y="31" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="22" fill="#fff">?</text></svg>`,
+  const ICONS = {   // painted icons (art/icons) in the slots the home screen styles
+    cal: ic('daily', 'mi'),
+    shop: ic('shop', ''),
+    coin: ic('coin', 'ico'),
+    star: ic('star', 'ico'),
+    fire: ic('streak', 'ico'),
+    gear: ic('gear', ''),
+    trophy: ic('trophy', 'mi'),
+    inf: ic('infinity', 'mi'),
+    medal: ic('medal', ''),
+    chart: ic('scores', ''),
+    book: ic('help', ''),
   };
 
   // The backdrop: sky, clouds, floating islands with a tower and a castle,
@@ -2402,7 +2417,7 @@
     if (!$('home').querySelector('.scene')) $('home').insertAdjacentHTML('afterbegin', SCENE);
     $('homeIn').innerHTML = `
       <div class="h-top">
-        <div class="pill">${ICONS.coin}<span class="val">${coins.toLocaleString()}</span><button class="pill-plus" id="hCoins" aria-label="How to earn coins">+</button></div>
+        <div class="pill">${ICONS.coin}<span class="val">${coins.toLocaleString()}</span><button class="pill-plus" id="hCoins" aria-label="How to earn coins">${ic('plus')}</button></div>
         <div class="sp"></div>
         ${pr.streak ? `<div class="pill hot" title="Win streak">${ICONS.fire}<span class="val">${pr.streak}</span></div>` : ''}
         <div class="pill">${ICONS.star}<span class="val">${totalStars(pr)}</span></div>
@@ -2442,11 +2457,11 @@
 
   function dailyCard() {
     const day = todayKey(), won = loadDaily().won[day], L = dailyDef(day);
-    const sub = won !== undefined ? `Done ${'★'.repeat(won)}${'☆'.repeat(3 - won)} · new board tomorrow`
+    const sub = won !== undefined ? `Done ${ic('star').repeat(won)}${ic('star-empty').repeat(3 - won)} · new board tomorrow`
       : savedDaily() ? 'Continue today\'s board'
       : `${goalText(L).replace(/<[^>]+>/g, '')} · +${DAILY_REWARD} coins`;
     return `<button class="dcard${won !== undefined ? ' done' : ''}" id="hDaily">${ICONS.cal}<span class="mt"><b>Daily Challenge</b><small>${sub}</small></span>
-      <span class="badge">${won !== undefined ? '✓' : 'NEW'}</span></button>`;
+      <span class="badge">${won !== undefined ? ic('check') : 'NEW'}</span></button>`;
   }
 
   function showEarnCoins() {
@@ -2454,10 +2469,10 @@
       <h2>Earning coins</h2>
       <ul>
         <li>Combos: 2+ merges in one shot.</li>
-        <li>Clearing a level for the first time: 30 coins, ×2 on 🔥 Hard and ×3 on 💀 Super Hard levels, plus 2 for every shot left. New stars on a replay pay 10 each.</li>
-        <li>🎁 Chests on levels 10, 20, 30 and 36.</li>
-        <li>🏅 Milestones: your first 2048, 4K, 4M and ∞.</li>
-        <li>📅 The daily challenge: ${DAILY_REWARD} for each day's first win.</li>
+        <li>Clearing a level for the first time: 30 coins, ×2 on ${ic('hard')} Hard and ×3 on ${ic('super-hard')} Super Hard levels, plus 2 for every shot left. New stars on a replay pay 10 each.</li>
+        <li>${ic('chest')} Chests on levels 10, 20, 30 and 36.</li>
+        <li>${ic('medal')} Milestones: your first 2048, 4K, 4M and ∞.</li>
+        <li>${ic('daily')} The daily challenge: ${DAILY_REWARD} for each day's first win.</li>
         <li>Every ∞ block you make in Endless.</li>
       </ul>
       <button class="primary" id="closeBtn">Got it</button>`, '', { close: closeToHome, back: () => showShop() });
@@ -2468,11 +2483,11 @@
   // ---------- Shop: Boosters / Skins / Style ----------
   let shopTab = 'boosters';
   const SHOP_STOCK = [
-    { id: 'wild', icon: '🌈', name: 'Wild Tile', price: 300, desc: 'Turns into the best match where it lands. Pick it before a level.' },
-    { id: 'shots', icon: '➕', name: '+3 Shots', price: 150, desc: 'Three extra shots. Pick it before a level.' },
-    { id: 'hammer', icon: '🔨', name: 'Hammer', price: 250, desc: 'Smash any block, any time.' },
-    { id: 'swap', icon: '⇄', name: 'Swap', price: 200, desc: 'Trade any two blocks, any time.' },
-    { id: 'heater', icon: '🔥', name: 'Heater', price: 250, desc: 'Thaws every frozen block before a Frost Peaks level (not on Thaw goals).' },
+    { id: 'wild', icon: ic('wild'), name: 'Wild Tile', price: 300, desc: 'Turns into the best match where it lands. Pick it before a level.' },
+    { id: 'shots', icon: ic('shots'), name: '+3 Shots', price: 150, desc: 'Three extra shots. Pick it before a level.' },
+    { id: 'hammer', icon: ic('hammer'), name: 'Hammer', price: 250, desc: 'Smash any block, any time.' },
+    { id: 'swap', icon: ic('swap'), name: 'Swap', price: 200, desc: 'Trade any two blocks, any time.' },
+    { id: 'heater', icon: ic('heater'), name: 'Heater', price: 250, desc: 'Thaws every frozen block before a Frost Peaks level (not on Thaw goals).' },
   ];
   function buy(price, then) {
     if (coins < price) { toast('Not enough coins'); return; }
@@ -2509,14 +2524,14 @@
         const btn = on ? '<button disabled>In use</button>' : own ? `<button data-style="${kind}:${it.id}">Use</button>` : price(it.price, `data-style-buy="${kind}:${it.id}"`);
         return card(on ? ' on' : '', `<span>${it.icon}</span>`, it.name, '', btn);
       }).join('')}</div>`;
-      body = `<h3 class="shop-h">Tile Buddies</h3><div class="skin${look.faces ? ' on' : ''} wide"><div class="sw sw-ico"><span>😊</span></div>
+      body = `<h3 class="shop-h">Tile Buddies</h3><div class="skin${look.faces ? ' on' : ''} wide"><div class="sw sw-ico">${ic('faces')}</div>
           <b>Faces on every block</b><small>The home-screen characters come to the board.</small>${faceBtn}</div>
         ${section('fx', 'Merge effect')}${section('trail', 'Shot trail')}`;
     }
-    const tabs = [['boosters', '🚀 Boosters'], ['skins', '🎨 Skins'], ['style', '✨ Style']]
+    const tabs = [['boosters', ic('wild') + ' Boosters'], ['skins', ic('skins') + ' Skins'], ['style', ic('fx-stars') + ' Style']]
       .map(([id, label]) => `<button class="tab${tab === id ? ' on' : ''}" data-tab="${id}">${label}</button>`).join('');
     showOverlay(`
-      <h2>🛒 Shop</h2>
+      <h2>${ic('shop')} Shop</h2>
       <p><span class="coin"></span> <b>${coins.toLocaleString()}</b> · <a href="#" id="earnLink">How to earn coins</a></p>
       <div class="tabs">${tabs}</div>
       ${body}
@@ -2534,11 +2549,11 @@
     for (const b of document.querySelectorAll('[data-buy]')) b.onclick = () => {
       const k = SKINS.find(x => x.id === b.dataset.buy), s2 = loadSkins();
       if (!k || s2.owned.includes(k.id)) return;
-      buy(k.price, () => { s2.owned.push(k.id); s2.on = k.id; store.set(SKIN_KEY, JSON.stringify(s2)); applySkin(k.id); toast(`🎨 ${k.name} unlocked!`); });
+      buy(k.price, () => { s2.owned.push(k.id); s2.on = k.id; store.set(SKIN_KEY, JSON.stringify(s2)); applySkin(k.id); toast(`${ic('skins')} ${k.name} unlocked!`); });
     };
     const fb = document.querySelector('[data-faces]');
     if (fb) fb.onclick = () => {
-      if (fb.dataset.faces === 'buy') buy(FACES_PRICE, () => { look.owned.push('faces'); look.faces = true; saveLook(); toast('😊 Tile Buddies unlocked!'); });
+      if (fb.dataset.faces === 'buy') buy(FACES_PRICE, () => { look.owned.push('faces'); look.faces = true; saveLook(); toast(ic('faces') + ' Tile Buddies unlocked!'); });
       else { look.faces = !look.faces; saveLook(); showShop(); }
     };
     for (const b of document.querySelectorAll('[data-style]')) b.onclick = () => {
@@ -2556,13 +2571,13 @@
     showOverlay(`
       <h2>Settings</h2>
       <div class="set-toggles">
-        <button id="sMusic" class="set-tg${audioPrefs.music ? ' on' : ''}">🎵 Music<b>${audioPrefs.music ? 'On' : 'Off'}</b></button>
-        <button id="sSfx" class="set-tg${audioPrefs.sfx ? ' on' : ''}">🔊 Sound<b>${audioPrefs.sfx ? 'On' : 'Off'}</b></button>
-        <button id="sMotion" class="set-tg${calmMotion() ? '' : ' on'}">✨ Motion<b>${calmMotion() ? 'Off' : 'On'}</b></button>
+        <button id="sMusic" class="set-tg${audioPrefs.music ? ' on' : ''}">${ic('music')} Music<b>${audioPrefs.music ? 'On' : 'Off'}</b></button>
+        <button id="sSfx" class="set-tg${audioPrefs.sfx ? ' on' : ''}">${ic(audioPrefs.sfx ? 'sound' : 'sound-off')} Sound<b>${audioPrefs.sfx ? 'On' : 'Off'}</b></button>
+        <button id="sMotion" class="set-tg${calmMotion() ? '' : ' on'}">${ic('motion')} Motion<b>${calmMotion() ? 'Off' : 'On'}</b></button>
       </div>
       ${calmMotion() && motionPref() === null ? '<p class="set-note">Animations are off because your phone asks apps to reduce motion (often its "Remove animations" or battery saver setting). Tap Motion to turn them on in this game.</p>' : ''}
-      ${cont ? `<button id="sRestartLv">↻ Restart Level ${cont}</button>` : ''}
-      ${hasEndless ? '<button id="sNewEndless">∞ Start a new Endless game</button>' : ''}
+      ${cont ? `<button id="sRestartLv">${ic('restart')} Restart Level ${cont}</button>` : ''}
+      ${hasEndless ? '<button id="sNewEndless">' + ic('infinity') + ' Start a new Endless game</button>' : ''}
       <button id="sReset">Reset all progress…</button>
       <button class="primary" id="closeBtn">Close</button>`, '', { close: hideOverlay });
     $('sMusic').onclick = () => { audioPrefs.music = !audioPrefs.music; saveAudio(); music.unlock(); music.update(); showSettings(); };
@@ -2808,7 +2823,7 @@
 
   // Free: trade the current tile with the next one.
   const helpersOff = () => !!(levelish() && levelDef().noHelpers);
-  const lockedNote = () => toast('🔒 No Switch or helpers on this level');
+  const lockedNote = () => toast(ic('lock') + ' No Switch or helpers on this level');
   // ↻ Restart (footer button, or N). Asks first so a stray tap can't wipe an attempt.
   // Restarting a new level mid-way counts as a try for the win streak, like a loss.
   function restartCosts() {
@@ -2822,7 +2837,7 @@
     let what, note = '';
     if (mode === 'level') {
       what = `Restart Level ${lv.n}?`;
-      note = restartCosts() ? `<p class="streak">🔥 This counts as a try: your win streak drops from ${loadProgress().streak} to ${Math.max(0, loadProgress().streak - 2)}.</p>` : '';
+      note = restartCosts() ? `<p class="streak">${ic('streak')} This counts as a try: your win streak drops from ${loadProgress().streak} to ${Math.max(0, loadProgress().streak - 2)}.</p>` : '';
     } else if (mode === 'daily') what = 'Restart today\'s challenge?';
     else {
       what = 'Start a new Endless game?';
@@ -2832,7 +2847,7 @@
       <h2>${what}</h2>
       ${mode === 'endless' ? '' : '<p>The board, shots and boosters reset to the start.</p>'}
       ${note}
-      <button class="primary" id="rsYes">↻ Restart</button>
+      <button class="primary" id="rsYes">${ic('restart')} Restart</button>
       <button id="rsNo">Keep playing</button>`, '', { close: hideOverlay });
     $('rsNo').onclick = hideOverlay;
     $('rsYes').onclick = restartNow;
@@ -3010,7 +3025,7 @@
   function showScoreboard(from) {
     if (busy) return;
     showOverlay(`
-      <h2>🏆 Scoreboard</h2>
+      <h2>${ic('trophy')} Scoreboard</h2>
       ${boardHtml(null)}
       <button class="primary" id="closeBtn">Close</button>`, '', { close: hideOverlay, back: from === 'help' ? showHelp : null });
     $('closeBtn').onclick = hideOverlay;
@@ -3048,12 +3063,12 @@
       <div class="big">${score.toLocaleString()}</div>
       <p>Biggest tile: <b>${fmt(maxV)}</b> · Coins: <span class="coin"></span> <b>${coins.toLocaleString()}</b></p>
       ${entry}
-      ${canRescue ? `<button class="primary" id="goRescue">🎁 Free Hammer — once per game</button>` : ''}
+      ${canRescue ? `<button class="primary" id="goRescue">${ic('gift')} Free Hammer — once per game</button>` : ''}
       ${canUndo || canHammer ? `<p>Keep going with a helper?</p><div class="row">
-        ${canUndo ? `<button id="goUndo">↶ Undo <span class="coin"></span> ${COST.undo}</button>` : ''}
-        ${canHammer ? `<button id="goHammer">🔨 Hammer <span class="coin"></span> ${COST.hammer}</button>` : ''}
+        ${canUndo ? `<button id="goUndo">${ic('undo')} Undo <span class="coin"></span> ${COST.undo}</button>` : ''}
+        ${canHammer ? `<button id="goHammer">${ic('hammer')} Hammer <span class="coin"></span> ${COST.hammer}</button>` : ''}
       </div>` : ''}
-      <div class="row"><button class="${view === 'enter' ? '' : 'primary'}" id="againBtn">Play again</button><button id="homeBtn2">🏠 Home</button></div>`, '', { close: view === 'enter' ? null : showHome });
+      <div class="row"><button class="${view === 'enter' ? '' : 'primary'}" id="againBtn">Play again</button><button id="homeBtn2">${ic('home')} Home</button></div>`, '', { close: view === 'enter' ? null : showHome });
     $('againBtn').onclick = newGame;
     $('homeBtn2').onclick = showHome;
     if (canUndo) $('goUndo').onclick = undo;
@@ -3088,24 +3103,24 @@
         <li>Tiles stick to the ceiling. Equal numbers that touch merge and double. A whole connected group merges at once: each extra block doubles the result again (3 blocks ×4, 4 blocks ×8, 5 blocks ×16…).</li>
         <li>Chain 2+ merges in one shot for a <b>combo</b>. Bigger combos earn bigger praise and more <span class="coin"></span> coins.</li>
         <li>Spend coins on helpers: <b>Swap</b> two blocks (200), <b>Hammer</b> a block (250), or <b>Undo</b> your last play (25).</li>
-        <li>Before a level, pick <b>boosters</b>: +3 Shots, a <b>🌈 Wild Tile</b> (becomes the best match where it lands) or a Hammer. Run out of shots? Buy <b>+5 shots</b> to keep going (300 coins, then 600…).</li>
-        <li>❄️ <b>Frozen blocks</b> (World 3) can't merge. A merge right next to one thaws it into a normal block, which can merge straight away. A Hammer smashes the ice too.</li>
-        <li>Tap <b>🎯 Goal</b> (the red dot means a goal is active) to see the level's goal and your progress. <b>↻</b> restarts the level.</li>
-        <li>🔥 <b>Hard</b> and 💀 <b>Super Hard</b> levels are marked on the map and pay ×2 and ×3 coins.</li>
-        <li>The <b>🛒 Shop</b> has boosters, board skins, faces for your blocks, merge effects and shot trails.</li>
+        <li>Before a level, pick <b>boosters</b>: +3 Shots, a <b>${ic('wild')} Wild Tile</b> (becomes the best match where it lands) or a Hammer. Run out of shots? Buy <b>+5 shots</b> to keep going (300 coins, then 600…).</li>
+        <li>${ic('ice')} <b>Frozen blocks</b> (World 3) can't merge. A merge right next to one thaws it into a normal block, which can merge straight away. A Hammer smashes the ice too.</li>
+        <li>Tap <b>${ic('goal')} Goal</b> (the red dot means a goal is active) to see the level's goal and your progress. <b>${ic('restart')}</b> restarts the level.</li>
+        <li>${ic('hard')} <b>Hard</b> and ${ic('super-hard')} <b>Super Hard</b> levels are marked on the map and pay ×2 and ×3 coins.</li>
+        <li>The <b>${ic('shop')} Shop</b> has boosters, board skins, faces for your blocks, merge effects and shot trails.</li>
         <li>Switch (S) trades your current tile with the next one — free.</li>
         <li>You're shot 6 kinds of block, starting with <b>2–64</b>, and never one bigger than your biggest block. At <b>4K</b> the 2s and 4s retire, and as your biggest block keeps doubling the smallest kinds retire and bigger ones join. A kind only retires once none of its blocks are left on the board. Blocks get fancier at 4K and 4M.</li>
         <li>Merge past 2048M to make an <b>∞ block</b> — the ultimate tile. Each new ∞ pays 500 coins, and two ∞ that touch clear away for 250 more. Your ∞ count is shown at the top.</li>
         <li>Stuck? Once per game you get a free Hammer to dig yourself out.</li>
         <li>Game ends when neither tile can be placed.</li>
-        <li><b>🏠 Home</b> → Levels: ${LEVELS.length} levels in ${WORLDS.length} worlds, each with a goal and a shot limit. Earn up to 3 stars per level.</li>
-        <li>🪨 <b>Stones</b> (World 2) never merge. A merge next to a stone cracks it; a second one breaks it. A Hammer smashes one outright.</li>
-        <li>📅 <b>Daily challenge</b>: a new board every day, the same for everyone. The first win each day pays ${DAILY_REWARD} coins.</li>
-        <li>🎨 <b>Skins</b>: spend coins on new colours for the blocks and board.</li>
-        <li>Win new levels in a row to build a 🔥 <b>streak</b>: at 3 you start levels with a free Hammer, at 5 a free Swap too. A loss only knocks it down 2.</li>
-        <li>Levels 10, 20, 30 and 36 hold a 🎁 <b>chest</b>, and your first 2048, 4K, 4M and ∞ each pay a one-time 🏅 <b>bounty</b>.</li>
+        <li><b>${ic('home')} Home</b> → Levels: ${LEVELS.length} levels in ${WORLDS.length} worlds, each with a goal and a shot limit. Earn up to 3 stars per level.</li>
+        <li>${ic('stone')} <b>Stones</b> (World 2) never merge. A merge next to a stone cracks it; a second one breaks it. A Hammer smashes one outright.</li>
+        <li>${ic('daily')} <b>Daily challenge</b>: a new board every day, the same for everyone. The first win each day pays ${DAILY_REWARD} coins.</li>
+        <li>${ic('skins')} <b>Skins</b>: spend coins on new colours for the blocks and board.</li>
+        <li>Win new levels in a row to build a ${ic('streak')} <b>streak</b>: at 3 you start levels with a free Hammer, at 5 a free Swap too. A loss only knocks it down 2.</li>
+        <li>Levels 10, 20, 30 and 36 hold a ${ic('chest')} <b>chest</b>, and your first 2048, 4K, 4M and ∞ each pay a one-time ${ic('medal')} <b>bounty</b>.</li>
       </ul>
-      <div class="row"><button id="boardBtn">🏆 Scoreboard</button><button class="primary" id="closeBtn">Got it</button></div>`, '', { close: hideOverlay });
+      <div class="row"><button id="boardBtn">${ic('trophy')} Scoreboard</button><button class="primary" id="closeBtn">Got it</button></div>`, '', { close: hideOverlay });
     $('closeBtn').onclick = hideOverlay;
     $('boardBtn').onclick = () => showScoreboard('help');
   }
@@ -3255,9 +3270,8 @@
     ctx.moveTo(left + w * 0.12, top + h * 0.5); ctx.lineTo(left + w * 0.5, top + h * 0.14);
     ctx.moveTo(left + w * 0.66, top + h * 0.9); ctx.lineTo(left + w * 0.88, top + h * 0.66);
     ctx.stroke();
-    ctx.font = `${cell * 0.24}px serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('❄️', left + w * 0.82, top + h * 0.18);
+    const flake = boardIcon('snow'), fs = cell * 0.26;
+    if (flake) ctx.drawImage(flake, left + w * 0.82 - fs / 2, top + h * 0.18 - fs / 2, fs, fs);
     ctx.restore();
   }
 
@@ -3566,10 +3580,8 @@
         !$('overlay').classList.contains('show')) {
       const hx = cellX(levelDef().hint) + cell / 2, bob = Math.sin(now / 220) * cell * 0.08;
       ctx.save();
-      ctx.font = `${cell * 0.55}px serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('👆', hx + cell * 0.1, ly + cell * 1.15 + bob);
+      const hand = boardIcon('tap'), hs = cell * 0.62;
+      if (hand) ctx.drawImage(hand, hx + cell * 0.1 - hs / 2, ly + cell * 1.15 + bob - hs / 2, hs, hs);
       ctx.restore();
     }
 

@@ -3,7 +3,9 @@ import numpy as np
 from scipy import ndimage
 
 
-def key_out(rgb, hard=48, soft=95, global_hard=None, drop_shadow=False):
+def key_out(rgb, hard=48, soft=95, global_hard=None, drop_shadow=False, shadows=True):
+    """shadows=False: the art has no painted shadows (icons), so purple is never
+    mistaken for a shadow on magenta and only see-through edge pixels are despilled."""
     """Alpha matte for a flat key colour taken from the image border."""
     h, w, _ = rgb.shape
     border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
@@ -24,7 +26,11 @@ def key_out(rgb, hard=48, soft=95, global_hard=None, drop_shadow=False):
     rgb = np.clip((rgb - (1 - a3) * key) / a3, 0, 255)
     R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     kr, kg, kb = key
-    if kr > kg + 80 and kb > kg + 80:            # magenta key
+    if kr > kg + 80 and kb > kg + 80 and not shadows:   # magenta key, no shadows: edges only
+        edge = alpha < 0.98
+        spill = np.clip(np.minimum(R, B) - G, 0, None) * edge
+        rgb[..., 0] -= spill; rgb[..., 2] -= spill
+    elif kr > kg + 80 and kb > kg + 80:          # magenta key
         # Shadows painted on magenta come out as dark magenta: make them neutral,
         # see-through shadows (strength from how much darker than the key they are).
         shadow = (R - G > 60) & (B - G > 60) & (np.abs(R - B) < 70) & (alpha > 0.1)
