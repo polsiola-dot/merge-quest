@@ -100,7 +100,12 @@
     box-shadow: 0 4px 0 #c98200, inset 0 2px 0 rgba(255,255,255,.6); }
   button.primary:active { box-shadow: 0 1px 0 #c98200, inset 0 2px 0 rgba(255,255,255,.6); }
   button:disabled { box-shadow: none; }
-  .hint { text-align: center; font-size: 12px; color: var(--muted); min-height: 16px; }
+  .hint { text-align: center; font-size: 12px; color: var(--muted); min-height: 16px; padding: 0 76px 0 6px; }
+  /* the sidekick stands at the right end of the goal row, peeking up beside the board */
+  #sideSpot { position: relative; height: 0; }
+  #sideSpot .buddy { position: absolute; right: 6px; bottom: 0; width: 66px; z-index: 2; }
+  #sideSpot .buddy .gshadow { bottom: -6%; }
+  @media (max-width: 370px) { .hint { padding-right: 60px; } #sideSpot .buddy { width: 54px; right: 4px; } }
   #overlay {
     position: fixed; inset: 0; display: none;
     background: rgba(10, 8, 24, .78);
@@ -567,6 +572,7 @@
   </header>
   <div id="wrap"><canvas id="c"></canvas></div>
   <div class="hint" id="hint">Tap a column to shoot. Matching numbers merge.</div>
+  <div id="sideSpot"></div>
   <div class="tools">
     <div class="wallet" id="wallet" title="Coins: earned from combos"><span class="coin"></span><span id="coins">0</span></div>
     <button class="tool" id="tSwap" title="Swap any two blocks on the board"><span class="ic">⇄</span><span class="nm">Swap</span><span class="pr">200</span></button>
@@ -1035,6 +1041,7 @@
     if (!t) return;
     const gain = comboCoins(combo);
     praise = { text: t[1], sub: combo + '× combo  +' + gain, color: t[3], life: 1.6, s: 0.4, tier: PRAISE.indexOf(t) };
+    side.react(combo >= 4 ? 'wow' : 'cheer');
     earn(gain);
   }
 
@@ -1152,6 +1159,7 @@
   const worldKey = n => WORLD_KEYS[WORLDS.indexOf(worldOf(n))] || 'basics';
   function updateHud() {
     document.body.dataset.world = mode === 'level' && lv ? worldKey(lv.n) : 'basics';
+    if (sideReady && !homeOpen()) side.attach();
     const sTxt = shortScore(score), bTxt = mode === 'daily' ? dayLabel(lv.day) : mode === 'level' ? String(lv.n) : shortScore(best);
     $('bestLabel').textContent = mode === 'daily' ? 'Daily' : mode === 'level' ? 'Level' : 'Best 🏆';
     if (sTxt !== $('score').textContent || bTxt !== $('best').textContent) {
@@ -1251,7 +1259,7 @@
     target.show = undefined;
     chainStep++;
     sfx.play('merge', { v: newV, group: sources.length + 1, step: chainStep });
-    if (newV >= 1024 && old < 1024) sfx.play('big');
+    if (newV >= 1024 && old < 1024) { sfx.play('big'); side.react('wow'); }
     target.s = 1.24;
     target.wob = { amp: 0.16, t: 0 };
     if (newV >= INF && old < INF) infinityMade(target);
@@ -1918,6 +1926,7 @@
     over = true; tool = null; sel = null; snap = null;
     lv.result = 'won';
     sfx.play('win');
+    side.react('win');
     if (mode === 'daily') return dailyWon();
     const L = levelDef(), n = lv.n, stars = starsFor();
     const pr = loadProgress(), prev = pr.stars[n];
@@ -2006,6 +2015,7 @@
     over = true; tool = null; sel = null;
     lv.result = 'lost';
     sfx.play('lose');
+    side.react('lose');
     if (mode === 'daily') return dailyLost(why);
     const n = lv.n, pr = loadProgress();
     lv.penalty = { streak: pr.streak, hit: !!lv.streakHit };   // undone if they continue
@@ -2238,6 +2248,82 @@
     },
   };
 
+  // ---------- game-screen sidekick ----------
+  // (sideReady: the HUD updates during start-up, before this code has run)
+  // One character stands beside the board and reacts to play. Each world has its
+  // own guide. It reuses the home buddies' poses and moves, with its own timers.
+  const SIDE_KIND = { basics: 'cheer', quarry: 'determined', frost: 'sleepy' };
+  const sideKindNow = () => mode === 'daily' ? 'curious' : mode === 'level' && lv ? SIDE_KIND[worldKey(lv.n)] : 'cheer';
+  const side = Object.assign(Object.create(buddyCtl), {
+    gen: 0, timers: [], list: [], last: null, kind: null, lastInput: 0, worried: false,
+    // put the right character beside the board (called from updateHud)
+    attach() {
+      const kind = sideKindNow();
+      if (kind === this.kind && this.list.length) return;
+      this.stop(); this.kind = kind; this.worried = false;
+      $('sideSpot').innerHTML = buddyHtml(kind, 'sidekick');
+      const el = $('sideSpot').querySelector('.buddy'), calm = calmMotion();
+      const b = { el, kind, cfg: CHARS[kind], img: el.querySelector('.pose'), act: el.querySelector('.act'),
+        shadow: el.querySelector('.gshadow'), zz: el.querySelector('.zz'), busy: false, calm, poseT: 0 };
+      el.onclick = () => { this.lastInput = Date.now(); this.tap(b); };
+      this.list = [b]; this.lastInput = Date.now();
+      this.later(rnd(800, 2500), () => this.blinkLoop(b));
+      if (kind === 'curious' && !calm) this.later(1500, () => this.lookLoop(b));
+      this.later(5000, () => this.idleLoop(b));
+    },
+    detach() { this.stop(); this.kind = null; $('sideSpot').innerHTML = ''; },
+    // long pause with no shots: the sidekick idles (the 4 dozes off)
+    idleLoop(b) {
+      if (!b.busy && !over && Date.now() - this.lastInput > 15000) { this.react('idle'); this.lastInput = Date.now(); }
+      this.later(5000, () => this.idleLoop(b));
+    },
+    // pose for each reaction, per character
+    POSES: {
+      cheer:  { curious: 'hop', cheer: 'jump', determined: 'power-up', sleepy: 'startled-awake' },
+      worry:  { curious: 'look-up', cheer: 'arms-down', determined: 'charge', sleepy: 'startled-awake' },
+      lose:   { curious: 'look-up', cheer: 'arms-down', determined: 'squint', sleepy: 'dozing' },
+      idle:   { curious: 'look-up', cheer: 'arms-down', determined: 'squint', sleepy: 'dozing' },
+    },
+    // type: cheer | wow | worry | win | lose | idle
+    react(type) {
+      const b = this.list[0];
+      if (!b) return;
+      const big = type === 'win' || type === 'lose';
+      if (b.busy && !big) return;
+      if (type === 'wow' || type === 'win') {             // the full signature move
+        if (b.calm) { this.hold(b, CHARS[b.kind].poses[1], 400); return; }
+        if (b.kind === 'sleepy') {                         // a sleepy "wow": startled, then a happy hop
+          b.busy = true; this.seq(b, [[0, 'startled-awake'], [700, 'squish']], 1000);
+          this.move(b, [{ transform: 'none' }, { transform: 'translateY(-16%)', offset: .3 }, { transform: 'none', offset: .6 },
+            { transform: 'translateY(-8%)', offset: .8 }, { transform: 'none' }], 1000);
+          this.lift(b, [1, .6, 1, .8, 1], 1000);
+          this.later(1100, () => { b.busy = false; });
+        } else this.play(b);
+        return;
+      }
+      const pose = this.POSES[type][b.kind];
+      if (type === 'cheer') {
+        this.hold(b, pose, 650);
+        if (!b.calm) { this.move(b, [{ transform: 'none' }, { transform: 'translateY(-14%)', offset: .4 }, { transform: 'none' }], 520, 'ease-out');
+          this.lift(b, [1, .65, 1], 520); }
+      } else if (type === 'worry') {
+        this.hold(b, pose, 1400);
+        if (!b.calm) this.move(b, [{ transform: 'none' }, { transform: 'translateX(-4%)' }, { transform: 'translateX(4%)' },
+          { transform: 'translateX(-3%)' }, { transform: 'none' }], 500);
+      } else {
+        b.busy = true;
+        const ms = type === 'idle' ? 2600 : 2200;
+        this.hold(b, pose, ms);
+        if (b.kind === 'sleepy' && pose === 'dozing' && !b.calm)
+          [300, 1200].forEach(t => this.later(t, () => b.zz.animate([{ opacity: 0, transform: 'translate(0,0) scale(.5)' },
+            { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(40%,-120%) scale(1.1)' }], { duration: 1300, easing: 'ease-out' })));
+        this.later(ms, () => { b.busy = false; });
+      }
+    },
+  });
+
+  sideReady = true;
+
   const ICONS = {
     cal: `<svg class="mi" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="34" rx="7" fill="#fff" stroke="#c2410c" stroke-width="2.5"/><path d="M5 16a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v4H5z" fill="#ef4444"/><rect x="13" y="4" width="5" height="10" rx="2.5" fill="#7c2d12"/><rect x="30" y="4" width="5" height="10" rx="2.5" fill="#7c2d12"/><path d="M15 31l6 6 12-12" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     shop: `<svg viewBox="0 0 48 48"><path d="M24 5C12 5 4 13 4 23c0 9 7 15 14 15 3 0 4-2 4-4s-1-3-1-5 2-3 4-3h6c7 0 13-4 13-11C44 10 35 5 24 5z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><circle cx="14" cy="21" r="4" fill="#ef4444"/><circle cx="20" cy="12" r="4" fill="#3b82f6"/><circle cx="31" cy="12" r="4" fill="#22c55e"/><circle cx="37" cy="21" r="4" fill="#a855f7"/></svg>`,
@@ -2301,6 +2387,7 @@
   function showHome() {
     if (busy) return;
     if (updateReady) { if (levelish() && lv && !lv.result) save(); location.reload(); return; }
+    side.detach();
     clearCoinFlights();               // coins are already saved; skip the fly-in
     tool = null; sel = null;
     if (levelish() && lv && !lv.result) save();  // keep the attempt to continue
@@ -2497,8 +2584,9 @@
     };
     $('closeBtn').onclick = hideOverlay;
   }
-  let updateReady = false;   // a new version is waiting for the next visit home
-  function hideHome() { $('home').classList.remove('show'); music.stop(); buddyCtl.stop(); }
+  let updateReady = false;
+  var sideReady = false;      // set once the sidekick code below has run   // a new version is waiting for the next visit home
+  function hideHome() { $('home').classList.remove('show'); music.stop(); buddyCtl.stop(); side.attach(); }
 
   function resumeLevel() {
     if (mode !== 'level') save();       // keep the Endless run or daily attempt
@@ -2579,6 +2667,7 @@
 
   async function fire(c) {
     if (busy || over || tool) return;
+    side.lastInput = Date.now();
     const v = cur;
     const r = landingRow(c, v);
     if (r < 0) { shake = { c, t: 0.35 }; return; }
@@ -2637,6 +2726,11 @@
   function finishTurn() {
     busy = false;
     chainStep = 0;
+    // nearly out of room: the sidekick looks worried (once, until there's room again)
+    const free = grid.reduce((n, col) => n + col.filter(t => !t).length, 0);
+    const tight = free <= Math.max(2, Math.floor(cols * rows / 6));
+    if (tight && !side.worried && !over) side.react('worry');
+    side.worried = tight;
     // the board has settled: re-check previewed tiles (e.g. a value whose only
     // match was just merged away, or that now exceeds the biggest block)
     if (!launchable(cur)) { cur = rollValue(); shooter.v = cur; shooter.s = 0.6; }
@@ -2926,6 +3020,7 @@
     if (levelish()) return levelLost('No room left');
     over = true;
     sfx.play('lose');
+    side.react('lose');
     tool = null; sel = null;
     save();
     const rank = rankFor(score);
@@ -3720,6 +3815,7 @@
   function applyMotion() {
     document.documentElement.classList.toggle('calm', calmMotion());
     if (homeOpen()) buddyCtl.start();
+    else if (sideReady && side.kind) { side.kind = null; side.attach(); }
   }
   function setMotionPref(v) { store.set(MOTION_KEY, v); applyMotion(); }
   phoneCalm.addEventListener?.('change', applyMotion);
@@ -3887,7 +3983,7 @@
   window.__mb = {
     fire, swap, newGame, undo, toggleTool, useToolAt, comboCoins, rollValue, startLevel, showMap, playEndless, LEVELS,
     showHome, resumeLevel, showMilestones, startDaily, dailyDef, todayKey, playDaily, showShop, applySkin,
-    setCoins, music, audioPrefs, buddyCtl, sfx, pool, setPoolSpeed: n => { poolSpeed = n; bag = []; bagKey = ''; },
+    setCoins, music, audioPrefs, buddyCtl, side, sfx, pool, setPoolSpeed: n => { poolSpeed = n; bag = []; bagKey = ''; },
     state: () => ({ grid: gridValues(), cur, nxt, nxt2, score, over, busy, coins, tool, sel, snap: !!snap, maxV, infCount, minE, mode, lv, cols, rows, freeUses, inv: { ...inv } }),
   };
 })();
