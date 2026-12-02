@@ -38,6 +38,10 @@
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
+  body[data-world] { background: var(--world) center / cover no-repeat, var(--bg); }
+  body[data-world="basics"] { --world: url(art/bg/world-basics.webp); }
+  body[data-world="quarry"] { --world: url(art/bg/world-quarry.webp); }
+  body[data-world="frost"] { --world: url(art/bg/world-frost.webp); }
   #app {
     display: flex;
     flex-direction: column;
@@ -189,6 +193,9 @@
     font: 400 18px "Lilita One", "Fredoka", sans-serif; letter-spacing: .02em; }
   .world h3 span { font: 700 13px "Fredoka", sans-serif; color: var(--accent); }
   .world.locked h3 { color: var(--muted); }
+  .w-hdr { aspect-ratio: 16 / 7; border-radius: 14px; background: center / cover no-repeat; margin: 0 0 8px;
+    border: 2px solid rgba(255,255,255,.18); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .world.locked .w-hdr { filter: grayscale(.85) brightness(.55); }
   .lv .st { font-size: 10px; letter-spacing: 1px; color: var(--accent); min-height: 12px; }
   .lv.next { background: var(--accent); color: #1a1533; }
   .lv.next .st { color: #1a1533; }
@@ -313,7 +320,31 @@
   .set-tg b { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.12); }
   .set-tg.on b { background: #3ecf6e; color: #0b2a14; }
   .set-note { font-size: 12px !important; margin: -2px 0 2px; }
-  #home .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #home .scene { position: absolute; inset: 0; overflow: hidden;
+    background: url(art/bg/sky.webp) center top / cover no-repeat, linear-gradient(#2f86e6, #bfe6ff); }
+  .scene-in { position: relative; height: 100%; max-width: 560px; margin: 0 auto; }
+  .sc { position: absolute; display: block; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .sc.hills { left: 0; width: 100%; bottom: 0; height: 50%; object-fit: cover; object-position: top center; }   /* full screen width */
+  .sc.isl-l { left: -5%; top: 22%; width: 31%; }
+  .sc.isl-r { right: -6%; top: 24%; width: 38%; }
+  .sc.far { left: 45%; top: 45%; width: 14%; opacity: .9; }
+  .sc.c1 { left: -8%; top: 7%; width: 36%; }
+  .sc.c2 { right: -10%; top: 16%; width: 32%; }
+  .sc.c3 { left: 57%; top: 35%; width: 13%; opacity: .9; }
+  .sc.s1 { left: 15%; top: 17%; width: 5%; }
+  .sc.s2 { right: 18%; top: 9%; width: 4%; }
+  .sc.t1 { left: -4%; top: 45%; width: 17%; }
+  .sc.t3 { left: 10%; top: 50%; width: 11%; }
+  .sc.t2 { right: -3%; top: 46%; width: 17%; }
+  .sc.t4 { right: 11%; top: 51%; width: 10%; }
+  .sc.d1 { left: 3%; top: 61%; width: 7%; }
+  .sc.d4 { left: 21%; top: 58%; width: 8%; }
+  .sc.d2 { right: 4%; top: 63%; width: 7%; }
+  .sc.d3 { right: 24%; top: 59%; width: 6%; }
+  .sc.cloud { animation: drift 28s ease-in-out infinite alternate; }
+  .sc.c2 { animation-duration: 34s; animation-direction: alternate-reverse; }
+  .sc.c3 { animation-duration: 22s; }
+  @keyframes drift { to { transform: translateX(22px); } }
   .home-in {
     position: relative; height: 100%; max-width: 480px; margin: 0 auto;
     display: flex; flex-direction: column; align-items: stretch;
@@ -435,7 +466,7 @@
     .mcard .chev { display: none; }
     .mcard { gap: 6px; }
   }
-  @media (max-height: 760px) {
+  @media (max-height: 820px) {
     .logo { width: min(66%, 280px); }
     .cta { height: 66px; }
     .cta .tri { border-width: 17px 0 17px 26px; }
@@ -474,7 +505,7 @@
     .dcard .badge { display: none; }
   }
   /* html.calm: the phone asks for less motion (or Settings > Motion is off) */
-  html.calm .burst, html.calm .buddy .bob, html.calm .buddy .arm, html.calm .cta, html.calm .twinkle { animation: none; }
+  html.calm .burst, html.calm .buddy .bob, html.calm .buddy .arm, html.calm .cta, html.calm .twinkle, html.calm .sc.cloud { animation: none; }
   /* ---------- skins ---------- */
   .skins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .skin { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.06); border: 2px solid transparent; }
@@ -638,6 +669,13 @@
   let look = loadStyle();
   const saveLook = () => store.set(STYLE_KEY, JSON.stringify(look));
   let skin = SKINS.find(k => k.id === loadSkins().on) || SKINS[0];
+  // Each skin's board texture (art/bg/tex-<id>.webp), loaded on first use; drawn once ready.
+  const texCache = {};
+  function skinTex(id) {
+    if (!texCache[id]) { texCache[id] = new Image(); texCache[id].src = `art/bg/tex-${id}.webp`; }
+    const im = texCache[id];
+    return im.complete && im.naturalWidth ? im : null;
+  }
   let PALETTE = skin.pal;   // level 1 colours (higher levels derive from these)
   const INF = 4294967296;   // 2^32: anything past 2048M becomes ∞
   // Stone blockers (Level mode): never merge. A merge next to one cracks it,
@@ -1102,7 +1140,10 @@
     el.style.background = ts.bg; el.style.color = ts.fg; el.style.border = ts.border;
   }
 
+  const WORLD_KEYS = ['basics', 'quarry', 'frost'];
+  const worldKey = n => WORLD_KEYS[WORLDS.indexOf(worldOf(n))] || 'basics';
   function updateHud() {
+    document.body.dataset.world = mode === 'level' && lv ? worldKey(lv.n) : 'basics';
     const sTxt = shortScore(score), bTxt = mode === 'daily' ? dayLabel(lv.day) : mode === 'level' ? String(lv.n) : shortScore(best);
     $('bestLabel').textContent = mode === 'daily' ? 'Daily' : mode === 'level' ? 'Level' : 'Best 🏆';
     if (sTxt !== $('score').textContent || bTxt !== $('best').textContent) {
@@ -2003,7 +2044,7 @@
       let html = '', got = 0;
       for (let n = w.from; n <= w.to; n++) { html += cell(n); got += pr.stars[n] || 0; }
       const locked = !unlocked(w.from, pr);
-      return `<div class="world${locked ? ' locked' : ''}" id="world${i + 1}"><h3>World ${i + 1}: ${w.name}<span>${locked ? '🔒' : `★ ${got}/${(w.to - w.from + 1) * 3}`}</span></h3>
+      return `<div class="world${locked ? ' locked' : ''}" id="world${i + 1}"><div class="w-hdr" style="background-image:url(art/bg/map-${WORLD_KEYS[i]}.webp)"></div><h3>World ${i + 1}: ${w.name}<span>${locked ? '🔒' : `★ ${got}/${(w.to - w.from + 1) * 3}`}</span></h3>
         <div class="lv-grid">${html}</div></div>`;
     }).join('');
     showOverlay(`
@@ -2244,48 +2285,16 @@
 
   // The backdrop: sky, clouds, floating islands with a tower and a castle,
   // hills and the grassy ground the tile buddies stand on.
-  const SCENE = `<svg class="scene" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86e6"/><stop offset=".55" stop-color="#8fd2ff"/><stop offset=".72" stop-color="#d8f1ff"/></linearGradient>
-      <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#3f9e2c"/></linearGradient>
-      <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8743f"/><stop offset="1" stop-color="#7a4523"/></linearGradient>
-    </defs>
-    <rect width="400" height="860" fill="url(#sky)"/>
-    <g fill="#fff" opacity=".9">
-      <g opacity=".85"><circle cx="40" cy="120" r="26"/><circle cx="70" cy="110" r="32"/><circle cx="105" cy="124" r="22"/><rect x="20" y="120" width="105" height="24" rx="12"/></g>
-      <g opacity=".75"><circle cx="330" cy="200" r="22"/><circle cx="358" cy="188" r="30"/><circle cx="392" cy="204" r="20"/><rect x="310" y="200" width="100" height="22" rx="11"/></g>
-      <g opacity=".6"><circle cx="230" cy="300" r="14"/><circle cx="250" cy="292" r="19"/><circle cx="272" cy="302" r="13"/></g>
-    </g>
-    <g transform="translate(-6 250)">
-      <path d="M0 40 Q60 20 120 40 L104 66 Q80 120 52 96 Q30 112 12 70 Z" fill="url(#rock)"/>
-      <path d="M-4 40 Q60 16 124 40 Q120 50 104 50 Q60 44 4 52 Q-6 48 -4 40Z" fill="url(#gr)"/>
-      <rect x="44" y="-4" width="22" height="42" fill="#9fb3d9"/><path d="M40 -4 L55 -30 L70 -4Z" fill="#5b6fd6"/>
-      <rect x="51" y="8" width="8" height="12" rx="4" fill="#3b4a8a"/>
-      <path d="M16 40 L24 14 L32 40Z M90 42 L99 12 L108 42Z" fill="#2f8a3a"/>
-    </g>
-    <g transform="translate(286 300)">
-      <path d="M0 50 Q60 30 124 50 L110 76 Q86 140 60 108 Q34 124 14 80 Z" fill="url(#rock)"/>
-      <path d="M-4 50 Q60 26 128 50 Q120 62 104 60 Q60 54 4 62 Q-6 58 -4 50Z" fill="url(#gr)"/>
-      <rect x="26" y="0" width="70" height="50" fill="#f3dca6"/>
-      <rect x="18" y="-14" width="20" height="64" fill="#f7e6bb"/><rect x="84" y="-14" width="20" height="64" fill="#f7e6bb"/>
-      <rect x="50" y="-30" width="22" height="80" fill="#f7e6bb"/>
-      <path d="M14 -14 L28 -40 L42 -14Z M80 -14 L94 -40 L108 -14Z" fill="#9b4fe0"/><path d="M46 -30 L61 -62 L76 -30Z" fill="#a95ff0"/>
-      <path d="M61 -62 V-80" stroke="#7a4a1a" stroke-width="2"/><path d="M61 -80 L76 -75 L61 -70Z" fill="#ef4444"/>
-      <path d="M53 50 V38 a8 8 0 0 1 16 0 V50Z" fill="#8a5a2b"/>
-      <rect x="57" y="-12" width="8" height="12" rx="4" fill="#7a5a3a"/>
-    </g>
-    <g transform="translate(150 470) scale(.5)" opacity=".8">
-      <path d="M0 40 Q60 20 120 40 L100 70 Q60 110 20 70 Z" fill="url(#rock)"/><path d="M-4 40 Q60 16 124 40 Q60 52 -4 40Z" fill="url(#gr)"/>
-    </g>
-    <g transform="translate(0 -110)">
-    <path d="M0 600 Q80 540 170 580 Q260 530 400 575 V970 H0Z" fill="#5fbf45"/>
-    <path d="M0 560 L14 520 L28 560Z M20 575 L38 515 L56 575Z M350 570 L368 505 L386 570Z M372 585 L388 535 L404 585Z" fill="#2f8a3a"/>
-    <path d="M0 640 Q120 600 220 625 Q320 600 400 630 V970 H0Z" fill="url(#gr)"/>
-    <path d="M150 970 Q170 760 210 700 Q240 660 260 640 L285 642 Q262 680 250 720 Q236 790 250 970Z" fill="#e9cf8f" opacity=".85"/>
-    <g fill="#fff"><circle cx="70" cy="690" r="4"/><circle cx="330" cy="700" r="4"/><circle cx="110" cy="760" r="3"/></g>
-    <g fill="#ffb3c7"><circle cx="70" cy="690" r="2"/><circle cx="330" cy="700" r="2"/></g>
-    </g>
-  </svg>`;
+  // Home background: painted layers (art/bg, made by tools/cut-art.py), back to front.
+  const BG = 'art/bg/';
+  const sc = (cls, f) => `<img class="sc ${cls}" src="${BG}${f}.webp" alt="" draggable="false">`;
+  const SCENE = `<div class="scene" aria-hidden="true">${sc('hills', 'hills')}<div class="scene-in">
+    ${sc('cloud c1', 'cloud1')}${sc('cloud c2', 'cloud4')}${sc('cloud c3', 'cloud7')}
+    ${sc('spark s1 twinkle', 'deco3')}${sc('spark s2 twinkle', 'deco12')}
+    ${sc('far', 'island-far')}${sc('isl-l', 'island-tower')}${sc('isl-r', 'island-castle')}
+    ${sc('tree t1', 'tree1')}${sc('tree t3', 'tree5')}${sc('tree t2', 'tree2')}${sc('tree t4', 'tree6')}
+    ${sc('deco d1', 'deco1')}${sc('deco d4', 'deco2')}${sc('deco d2', 'deco6')}${sc('deco d3', 'deco16')}
+  </div></div>`;
 
   const LOGO = `<svg viewBox="-10 -70 380 300" aria-label="Merge Quest">
     <defs>
@@ -3360,6 +3369,15 @@
       ctx.lineWidth = 3; ctx.strokeStyle = boardTier.frame; ctx.stroke();
     }
     ctx.fill();
+    const tex = skinTex(skin.id);
+    if (tex) {                        // the skin's texture fills the board, lanes sit on it see-through
+      const bw = cell * cols + 12, bh = cell * rows + 12, k = Math.max(bw / tex.width, bh / tex.height);
+      ctx.save(); ctx.clip();
+      ctx.drawImage(tex, bx - 6 + (bw - tex.width * k) / 2, by - 6 + (bh - tex.height * k) / 2, tex.width * k, tex.height * k);
+      ctx.restore();
+      if (boardTier) { rr(bx - 6, by - 6, bw, bh, 16); ctx.lineWidth = 3; ctx.strokeStyle = boardTier.frame; ctx.stroke(); }
+      ctx.globalAlpha = 0.62;
+    }
     for (let c = 0; c < cols; c++) {
       let off = 0;
       if (shake && shake.c === c) off = Math.sin(shake.t * 60) * 5 * (shake.t / 0.35);
@@ -3369,6 +3387,7 @@
       rr(cellX(c) + 2 + off, by, cell - 4, cell * rows, 10);
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
     if (shake) { shake.t -= dt; if (shake.t <= 0) shake = null; }
 
     // landing preview: dashed outline where the shot will land
