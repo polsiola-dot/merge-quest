@@ -255,6 +255,44 @@
   .stars .off { color: #4a4470; }
   .stars .i { width: 1.15em; height: 1.15em; margin: 0 -2px; }
   .i { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -.3em; object-fit: contain; pointer-events: none; user-select: none; }
+  /* ---------- Quest Log ---------- */
+  .q-total { display: flex; align-items: center; gap: 10px; }
+  .q-total b { font: 400 24px "Lilita One", sans-serif; color: var(--accent); }
+  .q-bar { flex: 1; height: 8px; border-radius: 99px; background: rgba(0,0,0,.35); overflow: hidden; margin: 4px 0 2px; }
+  .q-bar.big { height: 16px; box-shadow: inset 0 2px 0 rgba(0,0,0,.25); }
+  .q-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(#ffe066, #f5b301); }
+  .q-sub { font-size: 13px !important; margin: 4px 0 8px !important; }
+  .q-chest { margin-bottom: 8px; }
+  .q-rewards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 4px; }
+  .q-rw { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 12px; white-space: normal; }
+  .q-rw .i { width: 34px; height: 34px; }
+  .q-rw b { font-size: 13px; color: var(--accent); }
+  .q-rw small { font-size: 9.5px; line-height: 1.15; opacity: .8; }
+  .q-rw:disabled { opacity: .55; filter: grayscale(.7); }
+  .q-rw.got { opacity: 1; filter: none; background: linear-gradient(#41c7b9, #1c8f9a); }
+  .q-rw.ready { background: linear-gradient(#fff07a, #ffb800); color: #2b1660; animation: ctaPulse 2.4s ease-in-out infinite; }
+  .q-rw.ready b { color: #2b1660; }
+  .q-list { list-style: none; padding: 0 !important; margin: 0 0 6px; display: flex; flex-direction: column; gap: 6px; }
+  .q-row { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.06); text-align: left; }
+  .q-row.done { opacity: .7; }
+  .q-row.hid { background: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 8px, rgba(255,255,255,.02) 8px 16px); }
+  .q-ic .i { width: 34px; height: 34px; }
+  .q-main { flex: 1; min-width: 0; }
+  .q-main b { font-size: 13.5px; line-height: 1.2; color: #fff; display: block; }
+  .q-main small { font-size: 11px; color: var(--muted); }
+  .q-new { font: 700 9px "Fredoka", sans-serif; background: #e5484d; color: #fff; border-radius: 99px; padding: 1px 5px; margin-left: 5px; vertical-align: 2px; }
+  .q-pips { display: flex; gap: 3px; }
+  .q-pips i { width: 9px; height: 9px; border-radius: 50%; background: rgba(0,0,0,.35); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.2); }
+  .q-pips i.on.t0 { background: #d08a4e; } .q-pips i.on.t1 { background: #cfd8e3; } .q-pips i.on.t2 { background: #ffd23f; }
+  .q-act { flex: none; }
+  .q-act .q-get { padding: 6px 8px; font-size: 12px; }
+  .q-pay { font-size: 12px; color: var(--accent); white-space: nowrap; }
+  .q-done.i { width: 26px; height: 26px; }
+  #hMiles { position: relative; }
+  #hMiles .qdot { display: none; position: absolute; top: 4px; right: 6px; width: 12px; height: 12px; border-radius: 50%;
+    background: #ff3b3b; box-shadow: 0 0 0 2px #fff; animation: dotPulse 1.6s ease-in-out infinite; }
+  #hMiles.has-dot .qdot { display: block; }
+  #hMiles.is-new .qdot { display: block; background: #3ecf6e; animation: none; }
   .tag { font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
   #infBox { flex: 0 0 auto; min-width: 58px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   #infBox b { font-size: 15px; color: var(--accent); }
@@ -656,6 +694,9 @@
       pal: ['#c8a27a', '#8fa3a8', '#d9825b', '#9c8a74', '#b5b26b', '#c46d5e', '#7a95a8', '#e0b35b', '#a7786a', '#89b0a0', '#d6966b'] },
     { id: 'frost', name: 'Frost', price: 1200, board: ['#0d1b2e', '#13263f', '#1a3150'],
       pal: ['#8ecdf5', '#5fb3c9', '#c3d9f0', '#7f9be6', '#a6e3e9', '#e58fb0', '#5d8fd6', '#d8e9f5', '#9a88e0', '#74d1d8', '#b6c8ff'] },
+    // Quest Log reward only (25%): can't be bought
+    { id: 'gold', name: 'Quest Gold', price: 0, quest: 25, tex: 'royal', board: ['#2a1e0c', '#3a2a12', '#4a3618'],
+      pal: ['#f2c14e', '#2bb5a0', '#ef8354', '#8e6cdf', '#5cc26b', '#e2557a', '#4d8fe0', '#ffd23f', '#c2453f', '#38c5e0', '#ff7aa8'] },
   ];
   const SKIN_KEY = 'mergeQuest.skins.v1';   // { owned: [ids], on: id }
   function loadSkins() {
@@ -671,12 +712,14 @@
       { id: 'stars', name: 'Stars', icon: ic('fx-stars'), price: 600 },
       { id: 'hearts', name: 'Hearts', icon: ic('fx-hearts'), price: 700 },
       { id: 'confetti', name: 'Confetti', icon: ic('fx-confetti'), price: 800 },
+      { id: 'gold', name: 'Gold Burst', icon: ic('fx-stars'), price: 0, quest: 75 },
     ],
     trail: [
       { id: 'none', name: 'None', icon: ic('no'), price: 0 },
       { id: 'sparkle', name: 'Sparkle', icon: ic('trail-sparkle'), price: 500 },
       { id: 'comet', name: 'Comet', icon: ic('trail-comet'), price: 700 },
       { id: 'rainbow', name: 'Rainbow', icon: ic('trail-rainbow'), price: 900 },
+      { id: 'gold', name: 'Gold Dust', icon: ic('trail-sparkle'), price: 0, quest: 50 },
     ],
   };
   const FACES_PRICE = 1500;
@@ -691,7 +734,7 @@
   // Each skin's board texture (art/bg/tex-<id>.webp), loaded on first use; drawn once ready.
   const texCache = {};
   function skinTex(id) {
-    if (!texCache[id]) { texCache[id] = new Image(); texCache[id].src = `art/bg/tex-${id}.webp`; }
+    if (!texCache[id]) { const k = SKINS.find(x => x.id === id); texCache[id] = new Image(); texCache[id].src = `art/bg/tex-${(k && k.tex) || id}.webp`; }
     const im = texCache[id];
     return im.complete && im.naturalWidth ? im : null;
   }
@@ -1010,6 +1053,7 @@
   const priceOf = name => (freeCount(name) > 0 ? 0 : COST[name]);
   // pay for a helper: this game's free uses first, then won helpers, then coins
   function spend(name) {
+    if (lv) lv.helped = true;                 // for the "on your own" hidden challenge
     if (freeUses[name] > 0) freeUses[name]--;
     else if (inv[name] > 0) { inv[name]--; saveInv(); }
     else setCoins(coins - COST[name]);
@@ -1042,6 +1086,7 @@
   }
 
   function rewardCombo(combo) {
+    if (combo > Q.stats.bestCombo) questStat('bestCombo', combo, true);
     const t = tierFor(combo);
     if (!t) return;
     const gain = comboCoins(combo);
@@ -1263,6 +1308,7 @@
     }
     target.show = undefined;
     chainStep++;
+    Q.stats.merges++; Q.stats.bigMerge = Math.max(Q.stats.bigMerge, sources.length + 1); saveQuest();
     sfx.play('merge', { v: newV, group: sources.length + 1, step: chainStep });
     if (newV >= 1024 && old < 1024) { sfx.play('big'); side.react('wow'); }
     target.s = 1.24;
@@ -1287,12 +1333,13 @@
 
   // The burst when blocks merge, in the merge effect chosen in the Shop.
   const FX_HUES = { stars: ['#fde68a', '#facc15', '#ffffff'], hearts: ['#ff5c8a', '#ff8fb1', '#ffd1dc'],
-    confetti: ['#f472b6', '#facc15', '#4ade80', '#22d3ee', '#a78bfa', '#fb923c'] };
+    confetti: ['#f472b6', '#facc15', '#4ade80', '#22d3ee', '#a78bfa', '#fb923c'],
+    gold: ['#ffd700', '#ffcc33', '#fff1a8', '#ffffff', '#f5b301'] };
   function mergeBurst(t, col) {
     const fx = look.fx;
     if (!FX_HUES[fx]) { burst(t, 9, [1, 1.6], [0.04, 0.08], [0.5, 0.35], () => col); return; }
     const hues = FX_HUES[fx];
-    burst(t, fx === 'confetti' ? 16 : 11, [1.1, 1.7], [0.05, 0.06], [0.6, 0.4], i => hues[i % hues.length], fx);
+    burst(t, fx === 'confetti' ? 16 : fx === 'gold' ? 20 : 11, [1.1, 1.7], [0.05, 0.06], [0.6, 0.4], i => hues[i % hues.length], fx === 'gold' ? 'stars' : fx);
   }
 
   // A few particles behind a shot in flight, in the trail chosen in the Shop.
@@ -1302,10 +1349,11 @@
     const kind = look.trail;
     for (let i = 0; i < 2; i++) {
       const col = kind === 'rainbow' ? hsl(nowMs / 3 + i * 40, 90, 65)
-        : kind === 'comet' ? colorOf(t.v) : (Math.random() < 0.5 ? '#fff7c2' : '#facc15');
+        : kind === 'comet' ? colorOf(t.v) : kind === 'gold' ? ['#ffd700', '#fff1a8', '#f5b301'][Math.floor(Math.random() * 3)]
+        : (Math.random() < 0.5 ? '#fff7c2' : '#facc15');
       bubbles.push({ x: t.x + cell / 2 + (Math.random() - 0.5) * cell * 0.35, y: t.y + cell * 0.85,
         vx: (Math.random() - 0.5) * cell * 0.4, vy: cell * 0.4, r: cell * (kind === 'comet' ? 0.11 : 0.06),
-        life: 0.35 + Math.random() * 0.2, col, shape: kind === 'sparkle' ? 'stars' : 'dot', trail: true,
+        life: 0.35 + Math.random() * 0.2, col, shape: kind === 'sparkle' || kind === 'gold' ? 'stars' : 'dot', trail: true,
         rot: Math.random() * 6.3, spin: 4 });
     }
   }
@@ -1346,14 +1394,14 @@
   // cracks, a cracked one breaks. Returns how many broke (the caller compacts).
   function hitStones(cells) {
     const seen = new Set();
-    let broke = 0;
+    let broke = 0, thawedHere = 0;
     for (const [c, r] of cells) for (const [dc, dr] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) {
       const nc = c + dc, nr = r + dr;
       if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
       const s = grid[nc][nr];
       if (!s || s.v >= 0 || seen.has(s)) continue;
       seen.add(s);
-      if (isFrozen(s.v)) { thaw(s); continue; }
+      if (isFrozen(s.v)) { thaw(s); thawedHere++; continue; }
       if (s.v === STONE) {
         s.v = CRACKED; s.s = 1.12; s.wob = { amp: 0.16, t: 0 };
         burst(s, 6, [0.8, 0.8], [0.03, 0.04], [0.35, 0.2], stoneDust);
@@ -1366,6 +1414,8 @@
       }
     }
     if (broke && lv) lv.broken = (lv.broken || 0) + broke;
+    if (broke) questStat('stones', broke);
+    if (thawedHere >= 3) questFlag('thaw3');
     return broke;
   }
 
@@ -1394,35 +1444,7 @@
   // Snowfall: a frozen block worth a value from the level's range (2 … 2^spawn).
   const dropSnow = () => dropStone(F(Math.pow(2, 1 + Math.floor(Math.random() * Math.min(levelDef().spawn || 3, 5)))));
 
-  // ---------- one-time milestone bounties (any mode, paid once ever) ----------
-  // Paid outside lastEarned, so undoing the play doesn't take a bounty back.
-  const BOUNTY_KEY = 'mergeQuest.bounties.v1';
-  const MILESTONES = [[2048, 300], [4096, 500], [4194304, 1000], [INF, 2000]];
-  function loadBounties() {
-    try { return JSON.parse(store.get(BOUNTY_KEY) || '{}') || {}; } catch (e) { return {}; }
-  }
-  // Lifetime thaw count: the first 50 thawed blocks pay a one-time bounty.
-  const THAW_KEY = 'mergeQuest.thawed.v1', THAW_GOAL = 50, THAW_PAY = 400;
-  function thawMilestone() {
-    const n = (parseInt(store.get(THAW_KEY) || '0', 10) || 0) + 1;
-    store.set(THAW_KEY, String(n));
-    const got = loadBounties();
-    if (n >= THAW_GOAL && !got.thaw) {
-      got.thaw = Date.now(); store.set(BOUNTY_KEY, JSON.stringify(got));
-      setCoins(coins + THAW_PAY); launchCoins(THAW_PAY);
-      toast(`${ic('medal')} ${THAW_GOAL} blocks thawed! +${THAW_PAY} coins`);
-    }
-  }
-  function milestoneCheck(v) {
-    const got = loadBounties();
-    for (const [at, pay] of MILESTONES) {
-      if (v < at || got[at]) continue;
-      got[at] = Date.now();
-      store.set(BOUNTY_KEY, JSON.stringify(got));
-      setCoins(coins + pay); launchCoins(pay);
-      toast(`${ic('medal')} First ${fmt(at)}! +${pay} coins`);
-    }
-  }
+
   let toastTimer = 0;
   function toast(text) {
     const el = $('toast');
@@ -1430,19 +1452,6 @@
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-  }
-  function showMilestones() {
-    const got = loadBounties();
-    showOverlay(`
-      <h2>${ic('medal')} Milestones</h2>
-      <p>One-time bounties, in any mode.</p>
-      <ul class="ms-list">${MILESTONES.map(([at, pay]) => `
-        <li class="${got[at] ? 'done' : ''}"><span>${got[at] ? ic('check') : ic('lock')} First <b>${fmt(at)}</b> block</span>
-        <span>${got[at] ? 'Claimed' : `<span class="coin"></span> ${pay}`}</span></li>`).join('')}
-        <li class="${got.thaw ? 'done' : ''}"><span>${got.thaw ? ic('check') : ic('ice')} Thaw <b>${THAW_GOAL}</b> frozen blocks${got.thaw ? '' : ` (${Math.min(THAW_GOAL, parseInt(store.get(THAW_KEY) || '0', 10) || 0)}/${THAW_GOAL})`}</span>
-        <span>${got.thaw ? 'Claimed' : `<span class="coin"></span> ${THAW_PAY}`}</span></li></ul>
-      <button class="primary" id="closeBtn">Close</button>`, '', { close: hideOverlay });
-    $('closeBtn').onclick = hideOverlay;
   }
 
   // A brand-new ∞ block: count it (saved across games) and celebrate.
@@ -1578,6 +1587,176 @@
     return `${ic('streak')} Streak ${s} — ${3 - s} more win${3 - s === 1 ? '' : 's'} for a free Hammer`;
   }
   const totalStars = pr => Object.values(pr.stars).reduce((a, b) => a + b, 0);
+
+  // ---------- Quest Log: lifetime challenges ----------
+  // Long-term challenges built up over all play (replaces the old Milestones).
+  // Each challenge has 1-3 steps (bronze / silver / gold); every step counts toward
+  // the overall %. Steps complete for good (nothing expires or resets) and pay
+  // with a tap in the Quest Log. Every 5 steps opens a chest; 25 / 50 / 75 / 100%
+  // unlock cosmetics that can't be bought.
+  const QUEST_KEY = 'mergeQuest.quest.v1';
+  const BOUNTY_KEY = 'mergeQuest.bounties.v1';      // old Milestones: claimed bounties carry over
+  const THAW_KEY = 'mergeQuest.thawed.v1';
+  const thawCount = () => parseInt(store.get(THAW_KEY) || '0', 10) || 0;
+  const Q = (() => {
+    let d = null;
+    try { d = JSON.parse(store.get(QUEST_KEY) || 'null'); } catch (e) {}
+    if (!d) {                                          // first run: carry over the old Milestones
+      let old = {};
+      try { old = JSON.parse(store.get(BOUNTY_KEY) || '{}') || {}; } catch (e) {}
+      d = { stats: {}, done: {}, got: {}, chests: 0, rewards: {}, seen: [] };
+      const firsts = { 2048: 'first2048', 4096: 'first4k', 4194304: 'first4m', [INF]: 'firstInf' };
+      let maxBlock = 0;
+      for (const at in firsts) if (old[at]) { d.done[firsts[at] + ':0'] = d.got[firsts[at] + ':0'] = 1; maxBlock = Math.max(maxBlock, +at); }
+      if (old.thaw) d.done['thaws:0'] = d.got['thaws:0'] = 1;
+      d.stats.maxBlock = maxBlock;
+    }
+    d.stats = { merges: 0, bigMerge: 0, bestCombo: 0, stones: 0, maxBlock: 0, flags: {}, ...d.stats };
+    return d;
+  })();
+  const saveQuest = () => store.set(QUEST_KEY, JSON.stringify(Q));
+
+  const QUEST_THEMES = ['Merging', 'Blocks', 'Levels', 'Worlds', 'Endless', 'Daily', 'Collection', 'Hidden'];
+  const levelsWhere = f => LEVELS.map((L, i) => [L, i + 1]).filter(([L, n]) => f(L, n));
+  const clearedWhere = f => { const pr = loadProgress(); return levelsWhere(f).filter(([, n]) => pr.cleared[n]).length; };
+  const worldDone = (w, three) => { const pr = loadProgress();
+    for (let n = w.from; n <= w.to; n++) if (three ? pr.stars[n] !== 3 : !pr.cleared[n]) return 0; return 1; };
+  const nHard = levelsWhere(L => L.tier === 'hard').length, nSuper = levelsWhere(L => L.tier === 'super').length;
+  const buyableSkins = () => loadSkins().owned.filter(id => { const k = SKINS.find(x => x.id === id); return k && k.price; }).length;
+  const buyableStyle = () => look.owned.filter(k => k === 'faces' || (STYLE_ITEMS[k.split(':')[0]] || []).some(it => k.endsWith(':' + it.id) && it.price)).length;
+  // id, theme, icon, name (for a step's target), value now, step targets, coins per step [, hidden hint, reveal]
+  const QUESTS = [
+    { id: 'merges', theme: 'Merging', icon: 'combo', name: t => `Make ${t.toLocaleString()} merges`, value: () => Q.stats.merges, steps: [100, 1000, 5000], pay: [20, 40, 80] },
+    { id: 'bigMerge', theme: 'Merging', icon: 'shots', name: () => 'Merge 5 blocks at once', value: () => Q.stats.bigMerge, steps: [5], pay: [60] },
+    { id: 'combo', theme: 'Merging', icon: 'fx-stars', name: t => `Make a ${t}-merge combo`, value: () => Q.stats.bestCombo, steps: [4, 6, 8], pay: [20, 40, 80] },
+    { id: 'first2048', theme: 'Blocks', icon: 'star', name: () => 'Make your first 2048', value: () => Q.stats.maxBlock >= 2048 ? 1 : 0, steps: [1], pay: [300] },
+    { id: 'first4k', theme: 'Blocks', icon: 'star', name: () => 'Make your first 4K', value: () => Q.stats.maxBlock >= 4096 ? 1 : 0, steps: [1], pay: [500] },
+    { id: 'first4m', theme: 'Blocks', icon: 'trophy', name: () => 'Make your first 4M', value: () => Q.stats.maxBlock >= 4194304 ? 1 : 0, steps: [1], pay: [1000] },
+    { id: 'firstInf', theme: 'Blocks', icon: 'infinity', name: () => 'Make an ∞ block', value: () => Q.stats.maxBlock >= INF ? 1 : 0, steps: [1], pay: [2000] },
+    { id: 'stars', theme: 'Levels', icon: 'star', name: t => `Earn ${t} stars`, value: () => totalStars(loadProgress()), steps: [50, 100, LEVELS.length * 3], pay: [30, 60, 120] },
+    ...WORLDS.map((w, i) => ({ id: 'world' + (i + 1), theme: 'Levels', icon: 'map', name: () => `Clear World ${i + 1}: ${w.name}`, value: () => worldDone(w), steps: [1], pay: [100] })),
+    ...WORLDS.map((w, i) => ({ id: 'three' + (i + 1), theme: 'Levels', icon: 'trophy', name: () => `3 stars on every ${w.name} level`, value: () => worldDone(w, true), steps: [1], pay: [150] })),
+    { id: 'hard', theme: 'Levels', icon: 'hard', name: t => t === 1 ? 'Clear a Hard level' : `Clear all ${t} Hard levels`, value: () => clearedWhere(L => L.tier === 'hard'), steps: [1, nHard], pay: [40, 100] },
+    { id: 'super', theme: 'Levels', icon: 'super-hard', name: t => t === 1 ? 'Clear a Super Hard level' : `Clear all ${t} Super Hard levels`, value: () => clearedWhere(L => L.tier === 'super'), steps: [1, nSuper], pay: [60, 150] },
+    { id: 'stones', theme: 'Worlds', icon: 'stone', name: t => `Break ${t} stones`, value: () => Q.stats.stones, steps: [25, 100, 500], pay: [20, 40, 80] },
+    { id: 'thaws', theme: 'Worlds', icon: 'ice', name: t => `Thaw ${t} frozen blocks`, value: thawCount, steps: [50, 250, 1000], pay: [40, 60, 100] },
+    { id: 'endless', theme: 'Endless', icon: 'infinity', name: t => `Score ${shortScore(t)} in one Endless game`, value: () => best, steps: [10000, 100000, 1000000], pay: [30, 60, 120] },
+    { id: 'infMade', theme: 'Endless', icon: 'infinity', name: t => t === 1 ? 'Make an ∞ block in Endless' : `Make ${t} ∞ blocks`, value: () => infCount, steps: [1, 3, 10], pay: [50, 100, 200] },
+    { id: 'dailies', theme: 'Daily', icon: 'daily', name: t => t === 1 ? 'Win a daily challenge' : `Win ${t} daily challenges`, value: () => Object.keys(loadDaily().won).length, steps: [1, 7, 30], pay: [20, 50, 120] },
+    { id: 'skins', theme: 'Collection', icon: 'skins', name: t => `Own ${t} board skins`, value: buyableSkins, steps: [2, 5, SKINS.filter(k => k.price).length], pay: [20, 40, 80] },
+    { id: 'style', theme: 'Collection', icon: 'fx-confetti', name: t => `Own ${t} style items`, value: buyableStyle, steps: [2, 4, 7], pay: [20, 40, 80] },
+    { id: 'pureSuper', theme: 'Hidden', icon: 'super-hard', name: () => 'Win a Super Hard level without boosters or helpers', value: () => Q.stats.flags.pureSuper ? 1 : 0, steps: [1], pay: [150],
+      hint: 'A tough win, all on your own', reveal: () => clearedWhere(L => L.tier === 'super') > 0 },
+    { id: 'zeroLeft', theme: 'Hidden', icon: 'goal', name: () => 'Win a level with exactly 0 shots left', value: () => Q.stats.flags.zeroLeft ? 1 : 0, steps: [1], pay: [100],
+      hint: 'Win with nothing to spare', reveal: () => clearedWhere(() => true) >= 10 },
+    { id: 'thaw3', theme: 'Hidden', icon: 'snow', name: () => 'Thaw 3 blocks with one merge', value: () => Q.stats.flags.thaw3 ? 1 : 0, steps: [1], pay: [100],
+      hint: 'Melt more than one at once', reveal: () => unlocked(WORLDS[2].from) },
+    { id: 'combo10', theme: 'Hidden', icon: 'combo', name: () => 'Make a 10-merge combo', value: () => Q.stats.bestCombo >= 10 ? 1 : 0, steps: [1], pay: [150],
+      hint: 'Keep the chain going…', reveal: () => Q.stats.bestCombo >= 8 },
+  ];
+  const QUEST_STEPS = QUESTS.reduce((n, q) => n + q.steps.length, 0);
+  const CHEST_EVERY = 5, CHEST_COINS = 100, CHEST_BOOSTERS = ['hammer', 'swap', 'wild', 'shots'];
+  // Exclusive cosmetics for reaching a share of the whole log.
+  const QUEST_REWARDS = [
+    { at: 25, name: 'Quest Gold skin', icon: 'skins', give: () => { const d = loadSkins(); if (!d.owned.includes('gold')) d.owned.push('gold'); d.on = 'gold'; store.set(SKIN_KEY, JSON.stringify(d)); applySkin('gold'); } },
+    { at: 50, name: 'Gold Dust shot trail', icon: 'trail-sparkle', give: () => { if (!look.owned.includes('trail:gold')) look.owned.push('trail:gold'); look.trail = 'gold'; saveLook(); } },
+    { at: 75, name: 'Gold Burst merge effect', icon: 'fx-stars', give: () => { if (!look.owned.includes('fx:gold')) look.owned.push('fx:gold'); look.fx = 'gold'; saveLook(); } },
+    { at: 100, name: 'Quest Master board frame', icon: 'vip', give: () => { if (!look.owned.includes('frame')) look.owned.push('frame'); look.frame = true; saveLook(); } },
+  ];
+  const stepsDone = () => Object.keys(Q.done).length;
+  const questPct = () => Math.floor(stepsDone() / QUEST_STEPS * 100);
+  const chestReady = () => Math.floor(stepsDone() / CHEST_EVERY) > Q.chests;
+  const rewardReady = () => QUEST_REWARDS.some(r => questPct() >= r.at && !Q.rewards[r.at]);
+  const questPending = () => Object.keys(Q.done).some(k => !Q.got[k]) || chestReady() || rewardReady();
+  const questNew = () => QUESTS.some(q => !Q.seen.includes(q.id) && (!q.hint || q.reveal()));
+  // Mark newly completed steps; tells the player once per step.
+  function questCheck(quiet) {
+    const fresh = [];
+    for (const q of QUESTS) {
+      const v = q.value();
+      q.steps.forEach((t, i) => { const k = q.id + ':' + i; if (!Q.done[k] && v >= t) { Q.done[k] = Date.now(); fresh.push(q.name(t)); } });
+    }
+    if (fresh.length) {
+      saveQuest();
+      if (!quiet) toast(`${ic('medal')} Quest complete: ${fresh[0]}${fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ''}`);
+      if (homeOpen()) questDot();
+    }
+  }
+  // lifetime counters (called from play)
+  function questStat(name, v, max) {
+    Q.stats[name] = max ? Math.max(Q.stats[name] || 0, v) : (Q.stats[name] || 0) + v;
+    saveQuest();
+  }
+  function questFlag(name) { if (!Q.stats.flags[name]) { Q.stats.flags[name] = 1; saveQuest(); questCheck(); } }
+  // biggest block ever: replaces the old one-time bounties (now collected in the Quest Log)
+  function milestoneCheck(v) { if (v > Q.stats.maxBlock) { questStat('maxBlock', v, true); questCheck(); } }
+  function thawMilestone() { store.set(THAW_KEY, String(thawCount() + 1)); }
+  function questDot() {
+    const b = $('hMiles');
+    if (b) b.classList.toggle('has-dot', questPending()), b.classList.toggle('is-new', !questPending() && questNew());
+  }
+
+  function showQuests() {
+    questCheck(true);                                  // they're looking at it: no pop-up
+    if (!Q.seen.length) { Q.seen = QUESTS.map(q => q.id); saveQuest(); }   // first visit: nothing is "new" yet
+    const pct = questPct(), done = stepsDone();
+    const nextChest = (Q.chests + 1) * CHEST_EVERY;
+    const pips = q => q.steps.length > 1 ? `<span class="q-pips">${q.steps.map((_, i) => `<i class="t${i}${Q.done[q.id + ':' + i] ? ' on' : ''}"></i>`).join('')}</span>` : '';
+    const row = q => {
+      const hidden = q.hint && !q.reveal() && !Q.done[q.id + ':0'];
+      if (hidden) return `<li class="q-row hid"><span class="q-ic">${ic('question')}</span><div class="q-main"><b>Hidden challenge</b><small>${q.hint}</small></div></li>`;
+      const v = q.value(), i = q.steps.findIndex((_, k) => !Q.done[q.id + ':' + k]);
+      const ready = q.steps.findIndex((_, k) => Q.done[q.id + ':' + k] && !Q.got[q.id + ':' + k]);
+      const all = i < 0, t = q.steps[all ? q.steps.length - 1 : i];
+      const isNew = !Q.seen.includes(q.id) ? '<span class="q-new">NEW</span>' : '';
+      const bar = q.steps[0] === 1 && q.steps.length === 1 ? '' : `<div class="q-bar"><i style="width:${Math.min(100, v / t * 100)}%"></i></div>
+        <small>${Math.min(v, t).toLocaleString()} / ${t.toLocaleString()}</small>`;
+      const act = ready >= 0 ? `<button class="primary q-get" data-collect="${q.id}:${ready}">Collect <span class="coin"></span> ${q.pay[ready]}</button>`
+        : all ? ic('check', 'q-done') : `<span class="q-pay"><span class="coin"></span> ${q.pay[i]}</span>`;
+      return `<li class="q-row${all && ready < 0 ? ' done' : ''}"><span class="q-ic">${ic(q.icon)}</span>
+        <div class="q-main"><b>${q.name(t)}${isNew}</b>${bar}</div>${pips(q)}<div class="q-act">${act}</div></li>`;
+    };
+    const rewards = QUEST_REWARDS.map(r => {
+      const got = Q.rewards[r.at], ready = pct >= r.at && !got;
+      return `<button class="q-rw${got ? ' got' : ready ? ' ready' : ''}" ${ready ? `data-reward="${r.at}"` : 'disabled'} title="${r.name}">
+        ${ic(r.icon)}<b>${r.at}%</b><small>${got ? 'Unlocked' : ready ? 'Collect!' : r.name}</small></button>`;
+    }).join('');
+    showOverlay(`
+      <h2>${ic('medal')} Quest Log</h2>
+      <div class="q-total"><div class="q-bar big"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>
+      <p class="q-sub">${done} of ${QUEST_STEPS} steps · ${chestReady() ? 'a chest is ready!' : `next chest at ${nextChest}`}</p>
+      ${chestReady() ? `<button class="primary q-chest" id="qChest">${ic('chest')} Open quest chest</button>` : ''}
+      <div class="q-rewards">${rewards}</div>
+      ${QUEST_THEMES.map(th => `<h3 class="shop-h">${th}</h3><ul class="q-list">${QUESTS.filter(q => q.theme === th).map(row).join('')}</ul>`).join('')}
+      <p class="q-sub">Nothing here expires or resets. New worlds add new challenges.</p>
+      <button id="closeBtn">Close</button>`, 'quests', { close: closeToHome });
+    Q.seen = QUESTS.filter(q => !q.hint || q.reveal()).map(q => q.id); saveQuest();
+    for (const b of document.querySelectorAll('[data-collect]')) b.onclick = () => {
+      const k = b.dataset.collect, [id, i] = k.split(':'), q = QUESTS.find(x => x.id === id);
+      if (Q.got[k] || !Q.done[k]) return;
+      Q.got[k] = Date.now(); saveQuest();
+      setCoins(coins + q.pay[+i]); sfx.play('coin');
+      toast(`${ic('coin')} +${q.pay[+i]} coins`);
+      showQuests();
+    };
+    for (const b of document.querySelectorAll('[data-reward]')) b.onclick = () => {
+      const r = QUEST_REWARDS.find(x => x.at === +b.dataset.reward);
+      if (Q.rewards[r.at] || questPct() < r.at) return;
+      Q.rewards[r.at] = Date.now(); saveQuest(); r.give();
+      sfx.play('big'); toast(`${ic(r.icon)} ${r.name} unlocked and in use!`);
+      showQuests();
+    };
+    if ($('qChest')) $('qChest').onclick = () => {
+      if (!chestReady()) return;
+      const boost = CHEST_BOOSTERS[Q.chests % CHEST_BOOSTERS.length];
+      Q.chests++; saveQuest();
+      inv[boost] = (inv[boost] || 0) + 1; saveInv(); setCoins(coins + CHEST_COINS);
+      sfx.play('win'); toast(`${ic('chest-open')} +${CHEST_COINS} coins and a free ${boost === 'shots' ? '+3 Shots' : boost[0].toUpperCase() + boost.slice(1)}!`);
+      showQuests();
+    };
+    $('closeBtn').onclick = () => closeToHome();
+  }
+  const showMilestones = showQuests;                 // old name, kept for the tests and links
 
   function goalText(L, withProgress) {
     const [type, v] = L.goal;
@@ -1726,6 +1905,7 @@
     d.won[day] = Math.max(stars, d.won[day] || 0);
     store.set(DAILY_KEY, JSON.stringify(d));
     store.del(DAILY_SAVE_KEY);
+    questCheck();
     if (reward) { setCoins(coins + reward); launchCoins(reward); }
     banner = { text: 'Daily complete!', life: 2 };
     const total = Object.keys(d.won).length;
@@ -1840,7 +2020,7 @@
         if (b.id === 'wild') { nxt2 = nxt; nxt = cur; cur = WILD; resetShooter(); }
         if (b.id === 'heater') for (const t of allTiles()) if (isFrozen(t.v)) thaw(t);
       }
-      if (picked.size) toast(ic('motion') + ' Boosters ready!');
+      if (picked.size) { toast(ic('motion') + ' Boosters ready!'); lv.boosted = true; }
       if (picked.has('heater')) setTimeout(() => { if (!busy) { busy = true; resolve(allTiles().map(t => find(t))).then(cb => { rewardCombo(cb); finishTurn(); }); } }, 250);
       picked = new Set();
       hideOverlay(); save(); updateHud();
@@ -1945,6 +2125,9 @@
     pr.fails[n] = 0;
     if (firstClear) pr.streak = Math.min(STREAK_MAX, pr.streak + 1);
     saveProgress(pr);
+    if (levelTier(L) === TIERS.super && !lv.boosted && !lv.helped) questFlag('pureSuper');
+    if (L.shots && lv.shotsLeft === 0) questFlag('zeroLeft');
+    questCheck();
     store.del(LEVEL_SAVE_KEY);
     if (reward) { setCoins(coins + reward); launchCoins(reward); }
     // the chest is saved right away; opening it is only the reveal
@@ -2436,7 +2619,7 @@
       </div>
       ${dailyCard()}
       <div class="dock">
-        <button id="hMiles">${ICONS.medal}Milestones</button>
+        <button id="hMiles">${ICONS.medal}Quests<span class="qdot"></span></button>
         <button id="hBoard">${ICONS.chart}Scores</button>
         <button id="hShop">${ICONS.shop}Shop</button>
         <button id="hHelp">${ICONS.book}Help</button>
@@ -2448,7 +2631,8 @@
     $('hMap').onclick = showMap;
     $('hEndless').onclick = playEndless;
     $('hDaily').onclick = playDaily;
-    $('hMiles').onclick = showMilestones;
+    $('hMiles').onclick = showQuests;
+    questCheck(); questDot();
     $('hBoard').onclick = showScoreboard;
     $('hHelp').onclick = showHelp;
     $('hShop').onclick = () => showShop('boosters');
@@ -2472,7 +2656,7 @@
         <li>Combos: 2+ merges in one shot.</li>
         <li>Clearing a level for the first time: 30 coins, ×2 on ${ic('hard')} Hard and ×3 on ${ic('super-hard')} Super Hard levels, plus 2 for every shot left. New stars on a replay pay 10 each.</li>
         <li>${ic('chest')} Chests on levels 10, 20, 30 and 36.</li>
-        <li>${ic('medal')} Milestones: your first 2048, 4K, 4M and ∞.</li>
+        <li>${ic('medal')} The Quest Log: lifetime challenges, a chest every 5 and your first 2048, 4K, 4M and ∞.</li>
         <li>${ic('daily')} The daily challenge: ${DAILY_REWARD} for each day's first win.</li>
         <li>Every ∞ block you make in Endless.</li>
       </ul>
@@ -2494,6 +2678,7 @@
     if (coins < price) { toast('Not enough coins'); return; }
     setCoins(coins - price);
     then();
+    questCheck();
     showShop(shopTab);
   }
   function showShop(tab = shopTab) {
@@ -2513,7 +2698,8 @@
       }).join('');
       body = `<div class="skins">${SKINS.map(k => {
         const own = d.owned.includes(k.id), on = d.on === k.id;
-        const btn = on ? '<button disabled>In use</button>' : own ? `<button data-use="${k.id}">Use</button>` : price(k.price, `data-buy="${k.id}"`);
+        const btn = on ? '<button disabled>In use</button>' : own ? `<button data-use="${k.id}">Use</button>`
+          : k.quest ? `<button disabled>${ic('medal')} Quest Log ${k.quest}%</button>` : price(k.price, `data-buy="${k.id}"`);
         return `<div class="skin${on ? ' on' : ''}"><div class="sw" style="background:${k.board[0]}">${swatch(k)}</div><b>${k.name}</b>${btn}</div>`;
       }).join('')}</div>`;
     } else {
@@ -2521,13 +2707,17 @@
       const faceBtn = !faceOwned ? price(FACES_PRICE, 'data-faces="buy"')
         : `<button data-faces="toggle">${look.faces ? 'Turn off' : 'Turn on'}</button>`;
       const section = (kind, title) => `<h3 class="shop-h">${title}</h3><div class="skins">${STYLE_ITEMS[kind].map(it => {
-        const own = !it.price || look.owned.includes(kind + ':' + it.id), on = look[kind] === it.id;
-        const btn = on ? '<button disabled>In use</button>' : own ? `<button data-style="${kind}:${it.id}">Use</button>` : price(it.price, `data-style-buy="${kind}:${it.id}"`);
+        const own = it.quest ? look.owned.includes(kind + ':' + it.id) : !it.price || look.owned.includes(kind + ':' + it.id), on = look[kind] === it.id;
+        const btn = on ? '<button disabled>In use</button>' : own ? `<button data-style="${kind}:${it.id}">Use</button>`
+          : it.quest ? `<button disabled>${ic('medal')} Quest Log ${it.quest}%</button>` : price(it.price, `data-style-buy="${kind}:${it.id}"`);
         return card(on ? ' on' : '', `<span>${it.icon}</span>`, it.name, '', btn);
       }).join('')}</div>`;
       body = `<h3 class="shop-h">Tile Buddies</h3><div class="skin${look.faces ? ' on' : ''} wide"><div class="sw sw-ico">${ic('faces')}</div>
           <b>Faces on every block</b><small>The home-screen characters come to the board.</small>${faceBtn}</div>
-        ${section('fx', 'Merge effect')}${section('trail', 'Shot trail')}`;
+        ${section('fx', 'Merge effect')}${section('trail', 'Shot trail')}
+        <h3 class="shop-h">Board frame</h3><div class="skin${look.frame ? ' on' : ''} wide"><div class="sw sw-ico">${ic('vip')}</div>
+          <b>Quest Master frame</b><small>A glowing gold edge around the board.</small>${look.owned.includes('frame')
+            ? `<button data-frame>${look.frame ? 'Turn off' : 'Turn on'}</button>` : `<button disabled>${ic('medal')} Quest Log 100%</button>`}</div>`;
     }
     const tabs = [['boosters', ic('wild') + ' Boosters'], ['skins', ic('skins') + ' Skins'], ['style', ic('fx-stars') + ' Style']]
       .map(([id, label]) => `<button class="tab${tab === id ? ' on' : ''}" data-tab="${id}">${label}</button>`).join('');
@@ -2557,6 +2747,8 @@
       if (fb.dataset.faces === 'buy') buy(FACES_PRICE, () => { look.owned.push('faces'); look.faces = true; saveLook(); toast(ic('faces') + ' Tile Buddies unlocked!'); });
       else { look.faces = !look.faces; saveLook(); showShop(); }
     };
+    const fr = document.querySelector('[data-frame]');
+    if (fr) fr.onclick = () => { look.frame = !look.frame; saveLook(); showShop(); };
     for (const b of document.querySelectorAll('[data-style]')) b.onclick = () => {
       const [kind, id] = b.dataset.style.split(':'); look[kind] = id; saveLook(); showShop();
     };
@@ -2742,6 +2934,7 @@
   function finishTurn() {
     busy = false;
     chainStep = 0;
+    questCheck();
     // nearly out of room: the sidekick looks worried (once, until there's room again)
     const free = grid.reduce((n, col) => n + col.filter(t => !t).length, 0);
     const tight = free <= Math.max(2, Math.floor(cols * rows / 6));
@@ -3119,7 +3312,7 @@
         <li>${ic('daily')} <b>Daily challenge</b>: a new board every day, the same for everyone. The first win each day pays ${DAILY_REWARD} coins.</li>
         <li>${ic('skins')} <b>Skins</b>: spend coins on new colours for the blocks and board.</li>
         <li>Win new levels in a row to build a ${ic('streak')} <b>streak</b>: at 3 you start levels with a free Hammer, at 5 a free Swap too. A loss only knocks it down 2.</li>
-        <li>Levels 10, 20, 30 and 36 hold a ${ic('chest')} <b>chest</b>, and your first 2048, 4K, 4M and ∞ each pay a one-time ${ic('medal')} <b>bounty</b>.</li>
+        <li>Levels 10, 20, 30 and 36 hold a ${ic('chest')} <b>chest</b>, and the ${ic('medal')} <b>Quest Log</b> (home screen) tracks lifetime challenges: collect coins for each, a chest every 5, and exclusive gold rewards at 25, 50, 75 and 100%.</li>
       </ul>
       <div class="row"><button id="boardBtn">${ic('trophy')} Scoreboard</button><button class="primary" id="closeBtn">Got it</button></div>`, '', { close: hideOverlay });
     $('closeBtn').onclick = hideOverlay;
@@ -3454,6 +3647,14 @@
       ctx.restore();
       if (boardTier) { rr(bx - 6, by - 6, bw, bh, 16); ctx.lineWidth = 3; ctx.strokeStyle = boardTier.frame; ctx.stroke(); }
       ctx.globalAlpha = 0.62;
+    }
+    if (look.frame && !boardTier) {   // Quest Master frame
+      ctx.save(); ctx.globalAlpha = 1;
+      rr(bx - 6, by - 6, cell * cols + 12, cell * rows + 12, 16);
+      ctx.shadowColor = '#ffd34d'; ctx.shadowBlur = 10 + 3 * Math.sin(now / 500);
+      ctx.lineWidth = 3.5; ctx.strokeStyle = '#ffd34d'; ctx.stroke();
+      ctx.restore();
+      if (tex) ctx.globalAlpha = 0.62;
     }
     for (let c = 0; c < cols; c++) {
       let off = 0;

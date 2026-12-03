@@ -12,7 +12,7 @@ Build a level mode on the existing engine first, with small boards that grow fro
 | 3b | **World 3: Frost Peaks** *(built, now in playtesting)*: levels 37–48 with frozen blocks (merge beside one to thaw it into a normal block), snowfall, ice + stones together, a free Heater booster sample on level 42, a Frost skin and a "thaw 50 blocks" milestone. Hard: 42; Super Hard: 47 | Tutorial levels 37–38 always won; finale about 50% for the bot |
 | 3c | **Audio** *(home music and placeholder SFX done, see below)*: home-screen music loop with Music/Sound toggles in Settings *(done)*, then a gameplay ambient loop and sound effects | Sound never covers up the next move; muting persists |
 | 4 | Story: spend stars to restore an illustrated scene, one caption at a time | none |
-| 6 | **Quest Log: lifetime challenges** *(planned, see below)*: a growing list of long-term challenges with an overall % bar, rewards at completion milestones and hidden challenges that reveal themselves | Players check the Quest Log between levels |
+| 6 | **Quest Log: lifetime challenges** *(built, now in playtesting)*: 49 steps over 26 challenges in 8 themes (bronze/silver/gold steps, tap to collect coins), 4 hidden challenges, a chest every 5 steps (100 coins + a booster), exclusive rewards at 25% (Quest Gold skin), 50% (Gold Dust trail), 75% (Gold Burst effect), 100% (Quest Master frame). Replaces Milestones; old claimed bounties carry over | Players check the Quest Log between levels |
 | 5 | **Store release (final polish)**: swap in the real art, monetisation, Android and iOS builds, store listings | Closed testing passes; both stores approve |
 
 ## Economy and difficulty (v2, from the coin research)
@@ -94,7 +94,9 @@ Target: first release next month. The game stays fully playable offline and in t
 7. Review: Apple usually takes 1-3 days and may reject a plain wrapped website, so make sure the app works offline, has its own icon and splash screen, and feels native (haptics, no browser chrome).
 8. Launch checklist: crash-free run on real iPhone, Android phone and tablet; restore-purchases button; save data survives updates.
 
-## Phase 6 (planned): Quest Log, lifetime challenges
+## Phase 6: Quest Log, lifetime challenges (built)
+
+Built as below, with these choices: the first-block bounties keep their old payouts (300 / 500 / 1,000 / 2,000) but are now collected in the log; the thaw milestone became a thaw 50 / 250 / 1,000 challenge; hidden challenges reveal after a Super Hard win, 10 levels cleared, Frost Peaks opening, or an 8-merge combo; lifetime counters (merges, biggest merge, best combo, stones, biggest block) are saved from this release on, while stars, levels, thaws, Endless best, ∞ blocks, dailies and cosmetics count past play.
 
 A home-screen **Quest Log** for long-term goals that build up over all of play. It replaces and absorbs today's Milestones screen.
 
