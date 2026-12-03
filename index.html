@@ -1426,7 +1426,8 @@
   let toastTimer = 0;
   function toast(text) {
     const el = $('toast');
-    el.innerHTML = text;           // may hold icons; only ever our own text el.classList.add('show');
+    el.innerHTML = text;           // may hold icons; only ever our own text
+    el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
