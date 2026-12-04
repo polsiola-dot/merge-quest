@@ -255,6 +255,50 @@
   .stars .off { color: #4a4470; }
   .stars .i { width: 1.15em; height: 1.15em; margin: 0 -2px; }
   .i { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -.3em; object-fit: contain; pointer-events: none; user-select: none; }
+  /* ---------- Story: Rebuild the Kingdom ---------- */
+  .drow { display: flex; gap: 8px; margin: -4px 0 14px; }
+  .drow .dcard { margin: 0; min-width: 0; position: relative; }
+  .drow .dcard .badge { position: absolute; top: -7px; right: -4px; font-size: 11px; padding: 2px 7px; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  .drow .dcard .badge .i { width: 14px; height: 14px; }
+  .drow .dcard .mt b { font-size: clamp(16px, 4.6vw, 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drow #hDaily { flex: 1.45; }
+  .drow .kcard { flex: 1; position: relative; background: linear-gradient(#6fd0ff, #2f86e6); box-shadow: 0 6px 0 #1c5fb8, 0 10px 18px rgba(10, 40, 90, .35); }
+  .dcard .qdot.on, .pill .qdot.on { position: absolute; top: -4px; right: -4px; width: 13px; height: 13px; border-radius: 50%;
+    background: #ff3b3b; box-shadow: 0 0 0 2px #fff; animation: dotPulse 1.6s ease-in-out infinite; }
+  .pill-btn { position: relative; cursor: pointer; }
+  .st-bal { margin: 0 0 6px !important; }
+  .st-tabs .tab { font-size: 12px; padding: 7px 4px; white-space: normal; line-height: 1.15; }
+  .st-scene { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; margin: 8px 0 6px;
+    border: 3px solid rgba(255,255,255,.25); box-shadow: 0 6px 0 rgba(0,0,0,.3); background: #2a2350; }
+  .st-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .st-w { filter: grayscale(1) brightness(.55) contrast(.9) blur(.4px); }
+  .st-w.art { filter: none; }        /* a painted storm-damaged scene needs no drained look */
+  .st-new { animation: restore 1.6s ease-out both; }
+  @keyframes restore { 0% { opacity: 0; filter: brightness(2.2) saturate(1.6); } 55% { opacity: 1; filter: brightness(1.5) saturate(1.4); } 100% { opacity: 1; filter: none; } }
+  .st-step { position: absolute; right: 8px; bottom: 6px; font: 400 15px "Lilita One", sans-serif; color: #fff; background: rgba(20,10,60,.7); padding: 2px 9px; border-radius: 99px; }
+  .st-cap { display: flex; align-items: center; gap: 10px; text-align: left; margin: 8px 0; padding: 8px 10px; border-radius: 14px; background: #fff; color: #2b1660; position: relative; }
+  .st-cap p { margin: 0 !important; color: #2b1660 !important; font-size: 13.5px !important; line-height: 1.3 !important; }
+  .st-cap .sp, .st-cap .friend.sp { width: 54px; flex: none; }
+  .st-next { display: flex; align-items: center; gap: 8px; text-align: left; }
+  .st-next div { flex: 1; min-width: 0; }
+  .st-next small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .st-next b { font: 400 18px "Lilita One", sans-serif; }
+  .st-next button { flex: none; width: auto; padding: 10px 14px; }
+  .st-done { color: #a7f3d0 !important; font-weight: 700; }
+  .st-nudge { background: linear-gradient(#6fd0ff, #2f86e6); color: #fff; box-shadow: 0 4px 0 #1c5fb8; animation: ctaPulse 2.4s ease-in-out infinite; }
+  .st-friend { display: grid; place-items: center; margin: 6px 0; }
+  /* friends: the purple pal recoloured, wearing their number, until their own art exists */
+  .friend { position: relative; display: inline-block; }
+  .friend img { display: block; width: 100%; height: auto; filter: hue-rotate(var(--hue)) saturate(1.15) drop-shadow(0 3px 3px rgba(20,40,10,.25)); }
+  .friend b { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font: 400 1.05em/1 "Lilita One", sans-serif; color: #fff;
+    -webkit-text-stroke: .14em rgba(40,20,80,.85); paint-order: stroke fill; }
+  .friend.big { width: 120px; font-size: 30px; animation: bobDance 1.8s ease-in-out infinite; }
+  .friend.sp { font-size: 15px; }
+  .friend.home { position: absolute; width: 15%; font-size: 13px; animation: bobLazy 3.2s ease-in-out infinite; }
+  .f-sixteen { left: 1%; bottom: 0; }
+  .f-thirtytwo { right: 31%; bottom: 0; }
+  .f-sixtyfour { left: 45%; bottom: -2%; }
+  html.calm .friend.big, html.calm .friend.home { animation: none; }
   /* ---------- Quest Log ---------- */
   .q-total { display: flex; align-items: center; gap: 10px; }
   .q-total b { font: 400 24px "Lilita One", sans-serif; color: var(--accent); }
@@ -1588,6 +1632,137 @@
   }
   const totalStars = pr => Object.values(pr.stars).reduce((a, b) => a + b, 0);
 
+  // ---------- Story: Rebuild the Kingdom (Phase 4) ----------
+  // The Great Scramble drained the kingdom's colour and broke its landmarks. Stars
+  // earned in levels are spent here, one step at a time; each step brings part of
+  // the scene back (its colour returns inside the step's areas) with a line from
+  // the crew. Finishing a chapter brings a new friend home.
+  // Art: each chapter shows `wrecked` (painted storm damage) under `img` (restored).
+  // Until a chapter has a `wrecked` picture, its world banner stands in for both,
+  // drained of colour underneath. See docs/story-prompts.md.
+  // Areas are ellipses in % of the picture: [centre x, centre y, radius x, radius y].
+  const STORY_KEY = 'mergeQuest.story.v1';
+  const SPEAKERS = { purple: 'purple', eight: 'eight', four: 'four', two: 'two' };
+  const FRIENDS = {
+    sixteen: { n: 16, name: 'Sixteen', hue: 55, line: 'Hi, I\'m Sixteen! The storm blew me right up into the clouds. Can I stay?' },
+    thirtytwo: { n: 32, name: 'Thirty-Two', hue: 270, line: 'Thirty-Two, at your service! I was stuck behind that rockfall. I fix ANYTHING.' },
+    sixtyfour: { n: 64, name: 'Sixty-Four', hue: 150, line: 'Brrr! Sixty-Four here. I\'ve been frozen in that river for ages. Thank you!' },
+  };
+  const STORY = [
+    { id: 'kingdom', title: 'The Floating Kingdom', img: 'art/bg/map-basics.webp', friend: 'sixteen',
+      intro: ['purple', 'The Great Scramble blew right through and drained our kingdom of colour! Let\'s put it back together, one merge at a time.'],
+      steps: [
+        { name: 'Clear the meadow', cost: 3, who: 'purple', say: 'First, tidy the meadow. Leaders lead with brooms!', areas: [[20, 75, 26, 30]] },
+        { name: 'Fix the stone path', cost: 4, who: 'eight', say: 'I\'ll carry the heavy stones. All of them. Stand back.', areas: [[55, 57, 15, 14], [74, 72, 9, 8]] },
+        { name: 'Restart the waterfalls', cost: 4, who: 'two', say: 'Where does the water come from? And where does it GO?', areas: [[37, 52, 6, 15], [82, 50, 7, 12], [63, 83, 9, 15], [85, 82, 7, 12]] },
+        { name: 'Replant the gardens', cost: 5, who: 'four', say: 'Flowers… soft grass… this is the perfect spot for a nap.', areas: [[37, 18, 12, 16], [10, 46, 13, 22], [47, 50, 7, 10], [74, 62, 7, 8], [90, 55, 9, 10]] },
+        { name: 'Rebuild the bridges', cost: 5, who: 'eight', say: 'Bridge: rebuilt. Strength: maximum.', areas: [[51, 40, 6, 7], [68, 66, 7, 7], [82, 72, 7, 6]] },
+        { name: 'Raise the castle walls', cost: 6, who: 'purple', say: 'Look at it shine! We\'re nearly there, crew!', areas: [[70, 36, 15, 13]] },
+        { name: 'Light up the towers', cost: 6, who: 'two', say: 'Ooh, can I go up there? What\'s at the very top?', areas: [[72, 16, 11, 14], [82, 22, 6, 11], [62, 22, 6, 9]] },
+        { name: 'Hoist the royal flag', cost: 7, who: 'purple', say: 'The kingdom is back! …Wait, who\'s that waving from the clouds?', areas: 'all' },
+      ] },
+    { id: 'quarry', title: 'The Old Quarry', img: 'art/bg/map-quarry.webp', friend: 'thirtytwo',
+      intro: ['eight', 'The quarry made every stone in the kingdom. The storm buried it. Time to dig.'],
+      steps: [
+        { name: 'Light the lanterns', cost: 3, who: 'two', say: 'It\'s so dark in here… what\'s that glinting?', areas: [[8, 37, 5, 8], [73, 15, 4, 7], [62, 43, 4, 7], [93, 67, 4, 7], [44, 42, 4, 7]] },
+        { name: 'Fix the mine-cart track', cost: 3, who: 'eight', say: 'Track\'s straight now. Carts, prepare for top speed.', areas: [[73, 75, 23, 15], [52, 57, 13, 8]] },
+        { name: 'Clear the rockfall', cost: 4, who: 'four', say: 'So many rocks… I\'ll supervise. From here. Lying down.', areas: [[24, 72, 26, 24]] },
+        { name: 'Shore up the ladders', cost: 4, who: 'eight', say: 'Every rung tested twice. Safety first. Then speed.', areas: [[54, 28, 7, 16], [80, 30, 9, 15], [75, 56, 5, 11], [30, 38, 12, 22]] },
+        { name: 'Wake the crystal carts', cost: 4, who: 'purple', say: 'The crystals are glowing again! Everybody cheer!', areas: [[68, 40, 9, 16], [56, 52, 9, 8], [83, 62, 8, 8], [52, 20, 6, 8]] },
+        { name: 'Open the workshop', cost: 4, who: 'eight', say: 'Workshop open! …Hey, someone\'s knocking from inside.', areas: 'all' },
+      ] },
+    { id: 'valley', title: 'The Snowy Valley', img: 'art/bg/map-frost.webp', friend: 'sixtyfour',
+      intro: ['four', 'Snow is cosy… but the whole valley is frozen solid. Fine. Let\'s wake it up.'],
+      steps: [
+        { name: 'Dig out the path', cost: 3, who: 'eight', say: 'One shovel. Infinite determination. Path: clear.', areas: [[62, 74, 26, 18], [50, 40, 12, 14]] },
+        { name: 'Thaw the river', cost: 3, who: 'two', say: 'Listen! The river is talking again. What is it saying?', areas: [[55, 58, 15, 10], [64, 46, 9, 8]] },
+        { name: 'Shake the snowy pines', cost: 4, who: 'four', say: 'The pines look so snug now. Wake me when it\'s spring.', areas: [[10, 40, 13, 24], [40, 52, 13, 13], [88, 72, 15, 30], [70, 30, 12, 10]] },
+        { name: 'Smooth the slopes', cost: 4, who: 'purple', say: 'Perfect for sledging! Last one down is a 2! …Sorry, Two.', areas: [[28, 80, 30, 22]] },
+        { name: 'Light up the peaks', cost: 4, who: 'two', say: 'The mountains are sparkling! Are they made of sugar?', areas: [[68, 20, 24, 22], [45, 30, 11, 12], [90, 30, 10, 14]] },
+        { name: 'Raise the rainbow', cost: 4, who: 'purple', say: 'A rainbow over the valley! …Is that block in the river waving at us?', areas: 'all' },
+      ] },
+  ];
+  const STORY_STARS = STORY.reduce((n, c) => n + c.steps.reduce((m, s) => m + s.cost, 0), 0);
+  const loadStory = () => { try { return { spent: 0, done: {}, ...JSON.parse(store.get(STORY_KEY) || '{}') }; } catch (e) { return { spent: 0, done: {} }; } };
+  const saveStory = st => store.set(STORY_KEY, JSON.stringify(st));
+  const starsToSpend = (st = loadStory()) => Math.max(0, totalStars(loadProgress()) - st.spent);
+  // the chapter being worked on now (or the last one, when everything is done)
+  function storyNow(st = loadStory()) {
+    for (let i = 0; i < STORY.length; i++) if ((st.done[STORY[i].id] || 0) < STORY[i].steps.length) return i;
+    return STORY.length - 1;
+  }
+  const friendsHome = (st = loadStory()) => STORY.filter(c => (st.done[c.id] || 0) >= c.steps.length).map(c => c.friend);
+  // Can the next step be paid for right now? (drives the dots on home and on the win screen)
+  function storyReady(st = loadStory()) {
+    const c = STORY[storyNow(st)], d = st.done[c.id] || 0;
+    return d < c.steps.length && starsToSpend(st) >= c.steps[d].cost;
+  }
+  // CSS mask that shows the restored picture inside the given steps' areas
+  function storyMask(steps) {
+    if (steps.some(s => s.areas === 'all')) return 'none';
+    const g = steps.flatMap(s => s.areas).map(([x, y, rx, ry]) => `radial-gradient(${rx}% ${ry}% at ${x}% ${y}%, #000 62%, transparent 100%)`);
+    return g.length ? g.join(', ') : 'linear-gradient(transparent, transparent)';
+  }
+  const friendHtml = (id, cls = '') => {
+    const f = FRIENDS[id];
+    return `<div class="friend ${cls}" style="--hue:${f.hue}deg"><img src="art/chars/purple-base.webp" alt="" draggable="false"><b>${f.n}</b></div>`;
+  };
+  const speakerImg = (who, pose = 'base') => FRIENDS[who] ? friendHtml(who, 'sp')
+    : `<img class="sp" src="art/chars/${SPEAKERS[who]}-${pose}.webp" alt="" draggable="false">`;
+
+  function showStory(chapter, fresh) {
+    const st = loadStory();
+    if (chapter === undefined) chapter = storyNow(st);
+    const c = STORY[chapter], done = st.done[c.id] || 0, total = c.steps.length, complete = done >= total;
+    const open = i => i === 0 || (st.done[STORY[i - 1].id] || 0) >= STORY[i - 1].steps.length;
+    const have = starsToSpend(st), next = c.steps[done];
+    const last = done ? c.steps[done - 1] : null;
+    const cap = complete ? [c.friend, FRIENDS[c.friend].line] : last ? [last.who, last.say] : c.intro;
+    const happy = { purple: 'sparkles', eight: 'power-up', four: 'base', two: 'look-up' };
+    const tabs = STORY.map((s, i) => `<button class="tab${i === chapter ? ' on' : ''}" data-ch="${i}" ${open(i) ? '' : 'disabled'}>${open(i) ? '' : ic('lock') + ' '}${i + 1}. ${s.title.replace('The ', '')}</button>`).join('');
+    showOverlay(`
+      <h2>${ic('map')} Rebuild the Kingdom</h2>
+      <p class="st-bal">${ic('star')} <b>${have}</b> star${have === 1 ? '' : 's'} to spend</p>
+      <div class="tabs st-tabs">${tabs}</div>
+      <div class="st-scene" id="stScene">
+        <img class="st-w${c.wrecked ? ' art' : ''}" src="${c.wrecked || c.img}" alt="">
+        <img class="st-r" src="${c.img}" alt="" style="-webkit-mask-image:${storyMask(c.steps.slice(0, done))};mask-image:${storyMask(c.steps.slice(0, done))}">
+        ${fresh !== undefined ? `<img class="st-new" src="${c.img}" alt="" style="-webkit-mask-image:${storyMask([c.steps[fresh]])};mask-image:${storyMask([c.steps[fresh]])}">` : ''}
+        <span class="st-step">${complete ? 'Restored!' : `${done} / ${total}`}</span>
+      </div>
+      <div class="q-bar"><i style="width:${done / total * 100}%"></i></div>
+      <div class="st-cap">${speakerImg(cap[0], fresh !== undefined && !complete ? happy[cap[0]] || 'base' : 'base')}<p>${cap[1]}</p></div>
+      ${complete ? `<p class="st-done">${ic('check')} ${c.title} restored! ${FRIENDS[c.friend].name} joined the crew on the home screen.</p>
+          ${chapter < STORY.length - 1 ? `<button class="primary" id="stNext">Next: ${STORY[chapter + 1].title}</button>` : '<p class="q-sub">The whole kingdom is restored! More places are coming in future updates.</p>'}`
+        : `<div class="st-next"><div><small>Next</small><b>${next.name}</b></div>
+          <button class="primary" id="stGo" ${have >= next.cost ? '' : 'disabled'}>Restore · ${ic('star')} ${next.cost}</button></div>
+          ${have >= next.cost ? '' : `<p class="q-sub">Need ${next.cost - have} more ${ic('star')} · win levels to earn stars</p>`}`}
+      <button id="closeBtn">Close</button>`, 'story', { close: closeToHome });
+    for (const b of document.querySelectorAll('[data-ch]')) b.onclick = () => showStory(+b.dataset.ch);
+    if ($('stNext')) $('stNext').onclick = () => showStory(chapter + 1);
+    if ($('stGo')) $('stGo').onclick = () => {
+      const s2 = loadStory(), d = s2.done[c.id] || 0;
+      if (d >= total || starsToSpend(s2) < c.steps[d].cost) return;
+      s2.spent += c.steps[d].cost; s2.done[c.id] = d + 1; saveStory(s2);
+      sfx.play(d + 1 >= total ? 'win' : 'big');
+      showStory(chapter, d);
+      if (d + 1 >= total) setTimeout(() => friendJoined(c.friend), 1700);
+      questCheck();
+    };
+    $('closeBtn').onclick = () => closeToHome();
+  }
+  function friendJoined(id) {
+    const f = FRIENDS[id];
+    showOverlay(`
+      <div class="tag">A new friend!</div>
+      <h2>${f.name} joined the crew!</h2>
+      <div class="st-friend">${friendHtml(id, 'big')}</div>
+      <p>${f.line}</p>
+      <p class="q-sub">${f.name} will be waiting on the home screen.</p>
+      <button class="primary" id="closeBtn">Welcome, ${f.name}!</button>`, 'story', { close: closeToHome });
+    $('closeBtn').onclick = () => closeToHome();
+  }
+
   // ---------- Quest Log: lifetime challenges ----------
   // Long-term challenges built up over all play (replaces the old Milestones).
   // Each challenge has 1-3 steps (bronze / silver / gold); every step counts toward
@@ -1616,7 +1791,7 @@
   })();
   const saveQuest = () => store.set(QUEST_KEY, JSON.stringify(Q));
 
-  const QUEST_THEMES = ['Merging', 'Blocks', 'Levels', 'Worlds', 'Endless', 'Daily', 'Collection', 'Hidden'];
+  const QUEST_THEMES = ['Merging', 'Blocks', 'Levels', 'Kingdom', 'Worlds', 'Endless', 'Daily', 'Collection', 'Hidden'];
   const levelsWhere = f => LEVELS.map((L, i) => [L, i + 1]).filter(([L, n]) => f(L, n));
   const clearedWhere = f => { const pr = loadProgress(); return levelsWhere(f).filter(([, n]) => pr.cleared[n]).length; };
   const worldDone = (w, three) => { const pr = loadProgress();
@@ -1638,6 +1813,8 @@
     ...WORLDS.map((w, i) => ({ id: 'three' + (i + 1), theme: 'Levels', icon: 'trophy', name: () => `3 stars on every ${w.name} level`, value: () => worldDone(w, true), steps: [1], pay: [150] })),
     { id: 'hard', theme: 'Levels', icon: 'hard', name: t => t === 1 ? 'Clear a Hard level' : `Clear all ${t} Hard levels`, value: () => clearedWhere(L => L.tier === 'hard'), steps: [1, nHard], pay: [40, 100] },
     { id: 'super', theme: 'Levels', icon: 'super-hard', name: t => t === 1 ? 'Clear a Super Hard level' : `Clear all ${t} Super Hard levels`, value: () => clearedWhere(L => L.tier === 'super'), steps: [1, nSuper], pay: [60, 150] },
+    ...STORY.map(c => ({ id: 'story-' + c.id, theme: 'Kingdom', icon: 'map', name: () => `Restore ${c.title}`,
+      value: () => (loadStory().done[c.id] || 0) >= c.steps.length ? 1 : 0, steps: [1], pay: [100] })),
     { id: 'stones', theme: 'Worlds', icon: 'stone', name: t => `Break ${t} stones`, value: () => Q.stats.stones, steps: [25, 100, 500], pay: [20, 40, 80] },
     { id: 'thaws', theme: 'Worlds', icon: 'ice', name: t => `Thaw ${t} frozen blocks`, value: thawCount, steps: [50, 250, 1000], pay: [40, 60, 100] },
     { id: 'endless', theme: 'Endless', icon: 'infinity', name: t => `Score ${shortScore(t)} in one Endless game`, value: () => best, steps: [10000, 100000, 1000000], pay: [30, 60, 120] },
@@ -2150,10 +2327,12 @@
       ${chest ? `<button class="chest" id="chestBtn" aria-label="Open the chest">${ic('chest')}</button><p id="chestTxt">Checkpoint chest! Tap to open.</p>` : ''}
       ${nextWorld ? `<p>A new world is open: <b>${nextWorld}</b>. Endless is unlocked too, whenever you want it.</p>` : ''}
       ${last ? '<p>You\'ve cleared every world. Endless mode is the real test — see how far you get!</p>' : ''}
+      ${storyReady() ? `<button class="st-nudge" id="storyBtn">${ic('map')} Restore the Kingdom · ${ic('star')} ${starsToSpend()}</button>` : ''}
       ${last ? '<button class="primary" id="endlessBtn">' + ic('infinity') + ' Play Endless</button>' : `<button class="primary" id="nextBtn">${nextWorld ? `Enter ${nextWorld}` : 'Next level'}</button>`}
       <div class="row"><button id="replayBtn">${ic('restart')} Replay</button><button id="mapBtn">${ic('map')} Map</button><button id="homeBtn2">${ic('home')}</button></div>`, '', { close: showMap });
     if (last) $('endlessBtn').onclick = playEndless;
     else $('nextBtn').onclick = () => startLevel(n + 1);
+    if ($('storyBtn')) $('storyBtn').onclick = () => { showHome(); showStory(); };
     $('replayBtn').onclick = () => startLevel(n);
     $('mapBtn').onclick = showMap;
     $('homeBtn2').onclick = showHome;
@@ -2604,12 +2783,13 @@
         <div class="pill">${ICONS.coin}<span class="val">${coins.toLocaleString()}</span><button class="pill-plus" id="hCoins" aria-label="How to earn coins">${ic('plus')}</button></div>
         <div class="sp"></div>
         ${pr.streak ? `<div class="pill hot" title="Win streak">${ICONS.fire}<span class="val">${pr.streak}</span></div>` : ''}
-        <div class="pill">${ICONS.star}<span class="val">${totalStars(pr)}</span></div>
+        <button class="pill pill-btn" id="hStars" aria-label="Rebuild the Kingdom">${ICONS.star}<span class="val">${starsToSpend()}</span>${storyReady() ? '<span class="qdot on"></span>' : ''}</button>
         <button class="gear" id="hGear" aria-label="Settings">${ICONS.gear}</button>
       </div>
       <div class="logo">${LOGO}</div>
       <div class="cast" aria-hidden="true">
         <div class="burst"></div><div class="glow"></div>
+        ${friendsHome().map(id => friendHtml(id, 'home f-' + id)).join('')}
         ${buddyHtml('curious', 'b2')}${buddyHtml('cheer', 'bP')}${buddyHtml('sleepy', 'b4')}${buddyHtml('determined', 'b8')}
       </div>
       <button class="cta" id="hPlay"><span class="tri"></span><span class="txt"><b>${ctaTop}</b><small>${ctaSub}</small></span></button>
@@ -2617,7 +2797,7 @@
         <button class="mcard m-lv" id="hMap">${ICONS.trophy}<span class="mt"><b>Levels</b><small>${cleared}/${LEVELS.length} cleared</small></span><span class="chev">›</span></button>
         <button class="mcard m-en" id="hEndless">${ICONS.inf}<span class="mt"><b>Endless</b><small>Best: ${shortScore(best)}</small></span><span class="chev">›</span></button>
       </div>
-      ${dailyCard()}
+      <div class="drow">${dailyCard()}${kingdomCard()}</div>
       <div class="dock">
         <button id="hMiles">${ICONS.medal}Quests<span class="qdot"></span></button>
         <button id="hBoard">${ICONS.chart}Scores</button>
@@ -2631,6 +2811,8 @@
     $('hMap').onclick = showMap;
     $('hEndless').onclick = playEndless;
     $('hDaily').onclick = playDaily;
+    $('hKingdom').onclick = () => showStory();
+    $('hStars').onclick = () => showStory();
     $('hMiles').onclick = showQuests;
     questCheck(); questDot();
     $('hBoard').onclick = showScoreboard;
@@ -2640,6 +2822,11 @@
     $('hGear').onclick = showSettings;
   }
 
+  function kingdomCard() {
+    const st = loadStory(), i = storyNow(st), c = STORY[i], d = st.done[c.id] || 0, all = d >= c.steps.length;
+    const sub = all ? 'All restored!' : `${d}/${c.steps.length} · ${ic('star')}${c.steps[d].cost}`;
+    return `<button class="dcard kcard" id="hKingdom">${ic('map', 'mi')}<span class="mt"><b>Kingdom</b><small>${sub}</small></span>${storyReady(st) ? '<span class="qdot on"></span>' : ''}</button>`;
+  }
   function dailyCard() {
     const day = todayKey(), won = loadDaily().won[day], L = dailyDef(day);
     const sub = won !== undefined ? `Done ${ic('star').repeat(won)}${ic('star-empty').repeat(3 - won)} · new board tomorrow`
