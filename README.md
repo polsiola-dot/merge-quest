@@ -68,8 +68,10 @@ All need Playwright and run headless Chromium. `tools/bot.js` is the shared gree
 | `index.html` | The whole game: HTML, CSS and JavaScript |
 | `sw.js`, `manifest.webmanifest`, icons | Offline support and install-as-app |
 | `.github/workflows/pages.yml`, `_headers`, `netlify.toml` | Hosting settings (GitHub Pages, Netlify) |
+| `tools/tests/` | Browser checks: interface, Frost Peaks, Quest Log, story, sidekick, motion, screen fit, screenshot tour |
 | `tools/sim.js`, `tools/levels.js`, `tools/daily.js`, `tools/bot.js` | Balance-testing bots (Endless, Levels, Daily) and their shared player |
 | `docs/roadmap.md` | Plan and design rules |
+| `docs/handoff.md` | Where the project stands and how to continue (start here in a new session) |
 | `docs/art-prompts.md` | Image prompts for the final artwork |
 | `docs/sound-prompts.md` | ElevenLabs prompts for the sound effects |
 | `docs/background-prompts.md` | Gemini prompts for the background art (home layers, world scenes, board textures) |

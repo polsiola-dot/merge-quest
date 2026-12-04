@@ -94,6 +94,8 @@ Target: first release next month. The game stays fully playable offline and in t
 7. Review: Apple usually takes 1-3 days and may reject a plain wrapped website, so make sure the app works offline, has its own icon and splash screen, and feels native (haptics, no browser chrome).
 8. Launch checklist: crash-free run on real iPhone, Android phone and tablet; restore-purchases button; save data survives updates.
 
+**App decisions (made 4 Dec):** wrap with Capacitor (no Unity/Unreal/Metal); progress stays on the device and saves through Capacitor Preferences, with no server at launch (cloud save is a later update); AdMob rewarded ads first; RevenueCat with store products for coin packs and Remove ads; details and first steps in [handoff.md](handoff.md). Story (Phase 4) and the Quest Log are already built, so 1.0 can ship with them.
+
 ## Phase 6: Quest Log, lifetime challenges (built)
 
 Built as below, with these choices: the first-block bounties keep their old payouts (300 / 500 / 1,000 / 2,000) but are now collected in the log; the thaw milestone became a thaw 50 / 250 / 1,000 challenge; hidden challenges reveal after a Super Hard win, 10 levels cleared, Frost Peaks opening, or an 8-merge combo; lifetime counters (merges, biggest merge, best combo, stones, biggest block) are saved from this release on, while stars, levels, thaws, Endless best, ∞ blocks, dailies and cosmetics count past play.
