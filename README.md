@@ -78,6 +78,7 @@ All need Playwright and run headless Chromium. `tools/bot.js` is the shared gree
 | `docs/character-pose-prompts.md` | Gemini prompts for the four characters and all their pose variants |
 | `docs/icon-prompts.md` | Gemini prompts for every in-game icon, as 7 icon sheets |
 | `docs/story-prompts.md` | Gemini prompts for the story scenes (restored and wrecked pairs) and the three new friends |
+| `docs/store-art-prompts.md` | Gemini prompts for the app icon, splash, logo, store graphic and screenshot backdrop |
 | `fonts/` | Bundled Fredoka and Lilita One fonts |
 | `music/` | Background music (`home.mp3` loops on the home screen) |
 | `art/chars/` | Home-screen character poses, aligned frames with the painted shadow removed (made by `tools/cut-poses.py`) |
