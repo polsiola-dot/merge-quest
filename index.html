@@ -109,7 +109,8 @@
   #overlay {
     position: fixed; inset: 0; display: none;
     background: rgba(10, 8, 24, .78);
-    align-items: center; justify-content: center; padding: 16px;
+    align-items: center; justify-content: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 30px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
     z-index: 10;
   }
   #overlay.show { display: flex; }
@@ -118,7 +119,7 @@
     border: 3px solid rgba(255,255,255,.2); box-shadow: 0 8px 0 #160f45, 0 18px 40px rgba(0,0,0,.45);
     width: 100%; max-width: 340px; text-align: center;
     display: flex; flex-direction: column; gap: 12px;
-    max-height: calc(100dvh - 32px); overflow-y: auto;
+    max-height: calc(100dvh - 46px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto;
   }
   .newhs { color: var(--accent); font-weight: 800; font-size: 15px; letter-spacing: .04em; }
   .initials {
